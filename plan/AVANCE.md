@@ -12,7 +12,7 @@
 - [x] F0 · 2026-11-04 · Estructura, kit copiado sin cambios, pruebas en verde, index.html con todas las etiquetas, vista previa sin errores de consola.
 - [x] F1 · 2026-11-04 · Estilos base, estado (API completa de 03 §6), rutas, voz, bienvenida, inicio, ajustes básicos. Verificado en 375 px y 1280 px sin errores de consola. Pendiente: ajustes completos (F6).
 - [x] F2 · 2026-11-04 · Cuadrícula, teclado (físico y en pantalla), reproductor vertical con 3 intentos y revelado, modo rápido y reto, demo. Verificados en navegador: suma 347+285=632, resta 503−178=325, 345×12=4140, 7452÷23=324 (cociente), 12,5+3,75=16,25; reto con error vuelve a paso a paso. Cadenas: "Pronto" hasta F3.
-- [ ] F3 · Cadenas y catálogo de visuales
+- [x] F3 · 2026-11-04 · Catálogo de visuales completo (objetos, puntos, quitar, comparar, arreglo, tabla, bloques, tablaPosicional, recta, serie, fracción, fracciones, grupos, reparto, personas, potencia, listas, barras, producto, dinero, álbum, tablaDatos, operación). Cadenas en el reproductor con enunciado, dibujo y pizarra; las 7 cadenas de ejemplo terminan. Galería #/demo/visuales sin desbordes a 375 px.
 - [ ] F4 · Aprender: mapa, unidades, lecciones, recompensas, reto
 - [ ] F5 · Entrenar: problemas y vueltas
 - [ ] F6 · Mi cuaderno, álbum, progreso, ajustes

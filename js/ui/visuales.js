@@ -122,5 +122,55 @@
     return h('div', { class: 'visual bloques', 'aria-label': `El número ${n} con bloques` }, filas);
   });
 
+  // Objetos sueltos: hasta 20 en filas de 5; de 21 a 100, cajitas de 10 + sueltos; más → número
+  registrar('objetos', spec => {
+    const n = spec.cantidad;
+    if (n <= 20) return h('div', { class: 'visual objetos', 'aria-label': `${n} ${spec.etiqueta || 'objetos'}` }, montón(n, spec.emoji, spec.etiqueta));
+    if (n > 100) return h('div', { class: 'visual', 'aria-label': `${n} ${spec.etiqueta || 'objetos'}` },
+      h('p', { class: 'numero-grande' }, `${n} ${spec.emoji || ''}`));
+    const cajas = [];
+    for (let k = 0; k < Math.floor(n / 10); k++) {
+      cajas.push(h('div', { class: 'caja-diez', 'aria-hidden': 'true' }, Array.from({ length: 10 }, () => h('span', { class: 'obj chico' }, spec.emoji || EMOJI_POR_DEFECTO))));
+    }
+    const sueltos = n % 10;
+    return h('div', { class: 'visual objetos', 'aria-label': `${n} ${spec.etiqueta || 'objetos'}` },
+      cajas, sueltos ? montón(sueltos, spec.emoji, spec.etiqueta) : null);
+  });
+
+  // Grupos iguales: cajas de porGrupo objetos; las primeras "marcar" con ✓
+  registrar('grupos', spec => {
+    const cajas = [];
+    const tope = Math.min(spec.grupos, 10);
+    for (let k = 0; k < tope; k++) {
+      const marcada = k < (spec.marcar || 0);
+      cajas.push(h('div', { class: 'caja-grupo' + (marcada ? ' marcada' : '') },
+        spec.porGrupo > 12
+          ? h('span', { class: 'numero-grande chico' }, `${spec.emoji || ''} × ${spec.porGrupo}`)
+          : montón(spec.porGrupo, spec.emoji, 'objetos'),
+        marcada ? h('span', { class: 'marca-ok', 'aria-hidden': 'true' }, '✓') : null));
+    }
+    if (spec.grupos > 10) cajas.push(h('span', { class: 'numero-grande chico' }, '…'));
+    if (spec.ocultarGrupos) return h('div', { class: 'visual', 'aria-label': `${spec.grupos * spec.porGrupo} objetos` },
+      montón(spec.grupos * spec.porGrupo, spec.emoji, 'objetos'));
+    return h('div', { class: 'visual grupos', 'aria-label': `${spec.grupos} grupos de ${spec.porGrupo}` }, cajas);
+  });
+
+  // Reparto: "entre" personas, cada una con su parte; lo que sobra aparte
+  registrar('reparto', spec => {
+    const parte = Math.floor(spec.total / spec.entre), sobra = spec.total % spec.entre;
+    if (spec.total > 60) return h('div', { class: 'visual', 'aria-label': `${spec.total} entre ${spec.entre}` },
+      h('p', { class: 'numero-grande' }, `${spec.total} ÷ ${spec.entre} = ${parte}${sobra ? ' y sobran ' + sobra : ''}`));
+    const personas = Array.from({ length: spec.entre }, () => h('div', { class: 'persona' },
+      h('span', { class: 'obj', 'aria-hidden': 'true' }, '🧑'),
+      h('div', { class: 'fila-objetos' }, Array.from({ length: parte }, () => h('span', { class: 'obj chico' }, spec.emoji || EMOJI_POR_DEFECTO)))));
+    return h('div', { class: 'visual reparto', 'aria-label': `${spec.total} repartidos entre ${spec.entre}: a ${parte} cada una` },
+      personas, sobra ? h('div', { class: 'sobra' }, `sobran ${sobra}`) : null);
+  });
+
+  registrar('personas', spec => h('div', { class: 'visual', 'aria-label': `${spec.cantidad} personas` },
+    spec.cantidad > 20
+      ? h('div', { class: 'numero-grande chico' }, `🧑 × ${spec.cantidad}`)
+      : montón(spec.cantidad, '🧑', 'personas')));
+
   MM.visual = { render, registrar };
 })(globalThis.MM = globalThis.MM || {});

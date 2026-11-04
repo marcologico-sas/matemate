@@ -194,3 +194,19 @@
 @media (prefers-reduced-motion: reduce) {
   .cuadricula .ok, .cuadricula .error, .cuadricula .activa.vacia::after { animation: none; }
 }
+
+/* ----- Cadenas: enunciado y pizarra ----- */
+.enunciado { font-size: 1.5em; font-weight: 800; text-align: center; margin-bottom: 8px; }
+.pizarra {
+  margin-top: 10px;
+  border-top: 2px dashed var(--rejilla);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1.1em;
+  color: var(--lapiz);
+  font-variant-numeric: tabular-nums;
+}
+.pizarra:empty { display: none; }
+.pizarra .renglon { animation: destello .4s ease-out; }

@@ -24,6 +24,7 @@
     const contador = h('div', { class: 'rep-contador' }, o.contador || '');
     const btnSalir = h('button', { class: 'boton fantasma', type: 'button', onclick: pedirSalir }, '← Salir');
     const trabajo = h('div', { class: 'rep-trabajo' });
+    const pizarra = h('div', { class: 'pizarra', 'aria-label': 'Pizarra' });
     const burbuja = h('div', { class: 'rep-burbuja', 'aria-live': 'polite' });
     const zonaMini = h('div', { class: 'rep-mini' });
     const zonaOpciones = h('div', { class: 'rep-opciones' });
@@ -95,9 +96,7 @@
       if (p.tipo === 'info') {
         zonaInfo.append(h('button', { class: 'boton primario', type: 'button', onclick: () => acierto() }, 'Entendido 👍'));
       }
-      pintarMini();
-      pintarGrid();
-      progreso();
+      pintarMini(); pintarGrid(); progreso();
       if (MM.estado.ajuste('vozAuto')) MM.voz.decir(texto);
     }
 
@@ -124,8 +123,13 @@
       }
     }
 
+    function pintarCadena() {
+      const vis = (p && p.visual) || ej.visual;
+      trabajo.replaceChildren(h('div', { class: 'enunciado', html: textoRico(ej.enunciado || '') }), vis ? MM.visual.render(vis) : null, pizarra);
+    }
+
     function pintarGrid() {
-      if (!g) return;
+      if (!g) { pintarCadena(); return; }
       const marcas = {
         activas: [],
         resaltadas: (p && p.resaltar) || [],
@@ -162,7 +166,7 @@
         pintarMini();
         return;
       }
-      if (p.tipo === 'celda') {
+      if (p.tipo === 'celda' && g) {
         if (t === 'borrar') {
           if (!celdaBuf.length) return;
           celdaBuf.pop();
@@ -192,6 +196,7 @@
         if (intento === 1 && o.registrar) MM.estado.registrarPaso(o.habilidad, true);
       }
       marcaOk = paso.tipo === 'celda' ? paso.celdas.slice() : [];
+      if (paso.linea) pizarra.append(h('div', { class: 'renglon', html: textoRico(paso.linea) }));
       aplicarEfectos(paso.efectos);
       if (paso.tipo === 'celda') {
         aciertosCelda += 1;
@@ -293,9 +298,7 @@
       p = null;
       teclado.elemento.classList.add('oculto');
       zonaOpciones.replaceChildren();
-      zonaInfo.replaceChildren();
-      zonaPista.replaceChildren();
-      zonaMini.replaceChildren();
+      zonaInfo.replaceChildren(); zonaPista.replaceChildren(); zonaMini.replaceChildren();
       if (g && ej.filaResultado !== undefined) {
         const resaltadas = Object.values(g.celdas).filter(c => c.fila === ej.filaResultado).map(c => c.id);
         reveladas = [];
@@ -330,11 +333,7 @@
     errores = 0; ayudas = 0; fallos = []; mostrados = 0; retoFallado = false; aciertosCelda = 0;
     const onResize = () => { if (g && !terminado) pintarGrid(); };
     window.addEventListener('resize', onResize);
-    if (!vertical) {
-      trabajo.append(h('p', { class: 'centro' }, 'Pronto ✨ (las cadenas llegan en la siguiente fase)')); terminado = true;
-    } else {
-      empezar(modo);
-    }
+    empezar(modo);
 
     return {
       elemento,
