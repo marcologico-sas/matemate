@@ -28,6 +28,22 @@
   --celda: clamp(32px, 9vw, 56px);
   --letra: 18px;
   --fuente: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  /* colores auxiliares (dibujos, láminas, billetes): toda la app los toma de aquí */
+  --blanco: #FFFFFF;
+  --neutro: #EEEDE9;
+  --neutro-suave: #F3F1EC;
+  --casilla-borde: #B8C2D6;
+  --destello: #C9F2D9;
+  --oro: #FFE27A;
+  --oro-suave: #FFF7D1;
+  --oro-borde: #C8961E;
+  --sombra-latido: rgba(30, 127, 79, .18);
+  --grupo-1: #E3F5EC; --grupo-2: #FDEBDC; --grupo-3: #EFE3FB; --grupo-4: #FBE3EF; --grupo-5: #DFF3F3;
+  --moneda: #C9CED8; --moneda-borde: #9AA3B2;
+  --billete-2000: #3B6FD0; --billete-5000: #8B5A2B; --billete-10000: #C8413B;
+  --billete-20000: #E7862B; --billete-50000: #7B4BB8; --billete-100000: #2E9D5B;
+  --moneda-1000: #E9B949;
 }
 
 html.letra-grande { --letra: 21px; }

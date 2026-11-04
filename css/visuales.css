@@ -21,11 +21,11 @@
 .numero-grande { font-size: 2.2em; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
 .numero-grande.chico { font-size: 1.3em; }
 .burbuja { display: flex; padding: 8px; border-radius: var(--radio); background: var(--secundario-claro); }
-.burbuja.c1 { background: #E3F5EC; }
-.burbuja.c2 { background: #FDEBDC; }
-.burbuja.c3 { background: #EFE3FB; }
-.burbuja.c4 { background: #FBE3EF; }
-.burbuja.c5 { background: #DFF3F3; }
+.burbuja.c1 { background: var(--grupo-1); }
+.burbuja.c2 { background: var(--grupo-2); }
+.burbuja.c3 { background: var(--grupo-3); }
+.burbuja.c4 { background: var(--grupo-4); }
+.burbuja.c5 { background: var(--grupo-5); }
 .signo { font-size: 1.8em; font-weight: 800; color: var(--tinta-suave); }
 .barra-total { display: flex; width: 240px; max-width: 100%; height: 26px; border-radius: 8px; overflow: hidden; }
 .parte-que-queda { background: var(--primario); }
@@ -89,7 +89,7 @@
 .caja-diez .obj { font-size: .9em; }
 .caja-grupo { position: relative; border: 2px solid var(--rejilla); border-radius: var(--radio); padding: 6px; }
 .caja-grupo.marcada { border-color: var(--primario); }
-.marca-ok { position: absolute; top: -10px; right: -6px; background: var(--primario); color: #fff; border-radius: 50%; width: 24px; height: 24px; text-align: center; line-height: 24px; font-weight: 800; }
+.marca-ok { position: absolute; top: -10px; right: -6px; background: var(--primario); color: var(--blanco); border-radius: 50%; width: 24px; height: 24px; text-align: center; line-height: 24px; font-weight: 800; }
 .grupos { flex-wrap: wrap; }
 .reparto { align-items: flex-start; }
 .persona { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px; }
@@ -98,15 +98,15 @@
 /* Vida diaria */
 .producto { flex-direction: column; background: var(--papel); border-radius: var(--radio); padding: 12px 16px; box-shadow: var(--sombra); }
 .emoji-grande { font-size: 3.2em; line-height: 1; }
-.precio-etiqueta { background: #FFE27A; color: var(--tinta); border-radius: var(--radio-chico); padding: 4px 10px; font-weight: 800; }
+.precio-etiqueta { background: var(--oro); color: var(--tinta); border-radius: var(--radio-chico); padding: 4px 10px; font-weight: 800; }
 .dinero { gap: 8px; }
-.billete, .moneda { display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .8em; color: #fff; }
+.billete, .moneda { display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .8em; color: var(--blanco); }
 .billete { width: 96px; height: 48px; border-radius: 6px; box-shadow: var(--sombra); }
-.moneda { width: 44px; height: 44px; border-radius: 50%; font-size: .7em; color: var(--tinta); background: #C9CED8; border: 2px solid #9AA3B2; }
-.v2000 { background: #3B6FD0; } .v5000 { background: #8B5A2B; } .v10000 { background: #C8413B; }
-.v20000 { background: #E7862B; } .v50000 { background: #7B4BB8; } .v100000 { background: #2E9D5B; }
-.v1000 { background: #E9B949; border-color: #C8961E; }
-.v500 { border-color: #C8961E; }
+.moneda { width: 44px; height: 44px; border-radius: 50%; font-size: .7em; color: var(--tinta); background: var(--moneda); border: 2px solid var(--moneda-borde); }
+.v2000 { background: var(--billete-2000); } .v5000 { background: var(--billete-5000); } .v10000 { background: var(--billete-10000); }
+.v20000 { background: var(--billete-20000); } .v50000 { background: var(--billete-50000); } .v100000 { background: var(--billete-100000); }
+.v1000 { background: var(--moneda-1000); border-color: var(--oro-borde); }
+.v500 { border-color: var(--oro-borde); }
 .mas-piezas { font-weight: 800; }
 .mini-pagina { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 200px; }
 .casilla { aspect-ratio: 3 / 4; border: 2px dashed var(--rejilla); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: .9em; }

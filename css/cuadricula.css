@@ -48,7 +48,7 @@
 .cuadricula .t-fijo { color: var(--tinta); }
 .cuadricula .t-entrada .valor,
 .cuadricula .escrita { color: var(--lapiz); }
-.cuadricula .t-entrada.vacia { outline: 1px dashed #B8C2D6; outline-offset: -4px; }
+.cuadricula .t-entrada.vacia { outline: 1px dashed var(--casilla-borde); outline-offset: -4px; }
 .cuadricula .t-lleva { font-size: .7em; color: var(--lleva); outline: none; }
 .cuadricula .t-lleva.resaltada { background: var(--resaltado); }
 .cuadricula .t-lleva .valor { color: var(--lleva); }
@@ -95,7 +95,7 @@
 .cuadricula.estatica .celda { outline-color: var(--rejilla); }
 
 @keyframes parpadeo { to { visibility: hidden; } }
-@keyframes destello { from { background: #C9F2D9; } to { background: transparent; } }
+@keyframes destello { from { background: var(--destello); } to { background: transparent; } }
 @keyframes sacudida {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-3px); }
@@ -136,7 +136,7 @@
   border: 2px dashed var(--tinta-suave);
   border-radius: var(--radio-chico);
   text-align: center;
-  background: #fff;
+  background: var(--blanco);
   vertical-align: middle;
 }
 .rep-cajita.revelada { color: var(--ayuda); border-style: solid; border-color: var(--ayuda); }
@@ -173,7 +173,7 @@
 .teclado .comprobar {
   grid-column: 1 / -1;
   background: var(--primario);
-  color: #fff;
+  color: var(--blanco);
   min-height: 60px;
 }
 .teclado .teclado-filas + .comprobar,

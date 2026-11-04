@@ -11,13 +11,13 @@
   font: inherit;
   border: 2px solid var(--rejilla);
   border-radius: var(--radio-chico);
-  background: #fff;
+  background: var(--blanco);
   color: var(--tinta);
 }
 .bienvenida label { font-weight: 800; }
 
 /* Inicio */
-.continuar { flex-direction: column; gap: 2px; text-decoration: none; color: #fff; }
+.continuar { flex-direction: column; gap: 2px; text-decoration: none; color: var(--blanco); }
 .continuar small { font-weight: 700; opacity: .92; font-size: .8em; }
 .cuadricula-areas {
   display: grid;
@@ -50,7 +50,7 @@
 .unidad-fila .icono { font-size: 1.6em; }
 .unidad-fila.disponible { outline: 3px solid var(--primario); animation: latido 2.4s ease-in-out infinite; }
 .unidad-fila.completada { background: var(--primario-claro); }
-.unidad-fila.saltada { background: #F3F1EC; color: var(--tinta-suave); }
+.unidad-fila.saltada { background: var(--neutro-suave); color: var(--tinta-suave); }
 .unidad-fila.bloqueada { opacity: .75; }
 .unidad-fila .estado { font-size: 1.2em; min-width: 1.5em; text-align: center; }
 .chip {
@@ -62,7 +62,7 @@
   font-weight: 800;
   font-size: .85em;
 }
-@keyframes latido { 0%, 100% { box-shadow: var(--sombra); } 50% { box-shadow: 0 0 0 6px rgba(30, 127, 79, .18); } }
+@keyframes latido { 0%, 100% { box-shadow: var(--sombra); } 50% { box-shadow: 0 0 0 6px var(--sombra-latido); } }
 
 /* Unidad y lección */
 .carrusel { display: flex; flex-direction: column; gap: 8px; }
@@ -108,7 +108,7 @@
   box-shadow: var(--sombra);
   font-weight: 700;
 }
-.lamina.dorada { border-color: var(--estrella); background: #FFF7D1; }
+.lamina.dorada { border-color: var(--estrella); background: var(--oro-suave); }
 .lamina.voltear { animation: voltear .6s ease-out both; }
 .lamina-emoji { font-size: 2.6em; line-height: 1.1; }
 .lamina-numero { font-size: .85em; color: var(--tinta-suave); }
@@ -123,11 +123,11 @@
 .cuadricula-temas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tema { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 130px; color: var(--tinta); text-decoration: none; }
 .tema .icono { font-size: 2.2em; }
-.tema.bloqueado { background: #EEEDE9; color: var(--tinta-suave); box-shadow: none; }
+.tema.bloqueado { background: var(--neutro); color: var(--tinta-suave); box-shadow: none; }
 .tema small { font-size: .8em; }
 .pasos-problema { display: flex; gap: 6px; flex-wrap: wrap; font-size: .8em; color: var(--tinta-suave); }
-.paso-m { padding: 4px 8px; border-radius: 999px; background: #EEEDE9; }
-.paso-m.actual { background: var(--primario); color: #fff; font-weight: 800; }
+.paso-m { padding: 4px 8px; border-radius: 999px; background: var(--neutro); }
+.paso-m.actual { background: var(--primario); color: var(--blanco); font-weight: 800; }
 .problema-visuales { align-items: flex-start; }
 .enunciado-problema { font-size: 1.1em; margin: 0; }
 .planteamiento { font-size: 1.6em; font-weight: 800; text-align: center; }
@@ -149,7 +149,7 @@
   font-size: 1.6em;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  background: #fff;
+  background: var(--blanco);
   color: var(--lapiz);
   border: 2px dashed var(--tinta-suave);
   border-radius: var(--radio);
@@ -177,7 +177,7 @@
   overflow: hidden;
 }
 .lamina-album .lamina-emoji { font-size: 2em; line-height: 1.1; }
-.lamina-album.falta { background: #EEEDE9; border: 2px dashed var(--rejilla); box-shadow: none; color: var(--tinta-suave); justify-content: center; }
+.lamina-album.falta { background: var(--neutro); border: 2px dashed var(--rejilla); box-shadow: none; color: var(--tinta-suave); justify-content: center; }
 .lamina-album .signo-pregunta { font-size: 2em; font-weight: 800; color: var(--rejilla); }
 @media (min-width: 900px) { .rejilla-album { grid-template-columns: repeat(8, 1fr); } }
 

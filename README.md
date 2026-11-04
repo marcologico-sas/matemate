@@ -1,0 +1,68 @@
+# MateMate
+
+Aplicación web para aprender y repasar las operaciones de Matemáticas de 3.°, 4.° y 5.° **paso a paso, como en el cuaderno**: sumas con llevada, restas prestando, multiplicación con productos parciales y división en galera. Cada paso se aprueba antes de pasar al siguiente, y si hay un error, un asistente paciente explica qué pasó.
+
+Está pensada para un niño de 10 años que se está reincorporando al colegio, y funciona en el celular y en el computador. Todo está en español de Colombia.
+
+## Qué tiene
+
+- **📚 Aprender**: una ruta gradual (repaso → 3.° → 4.° → 5.°) con 25 unidades y 86 niveles. Cada nivel tiene 4 ejercicios, y el último es un reto sin ayuda.
+- **⚽ Entrenar**: problemas de la vida diaria (tienda, vueltas, álbum, compartir, fútbol, Mundiales), resueltos en cinco momentos, con dibujos y voz.
+- **🧮 Mi cuaderno**: escribe una operación de la tarea y la resolvemos paso a paso.
+- **📒 Mi álbum**: láminas que se ganan practicando, sin castigos.
+- **📈 Progreso (tutor)**: para el acudiente o el docente.
+
+## Cómo abrirla
+
+- **En el computador**: doble clic en `index.html`. No necesita internet después de cargar.
+- **En el celular**: abre el enlace de GitHub Pages y agrégala a la pantalla de inicio.
+
+No hay cuentas ni servidor. El progreso se guarda en el navegador del equipo; en **Ajustes → Tus datos** se puede exportar e importar para cambiar de equipo.
+
+## Tecnología
+
+HTML, CSS y JavaScript puro. Sin frameworks, sin npm, sin compilación. Los archivos de `js/` son scripts clásicos que cuelgan de `globalThis.MM`.
+
+## Pruebas
+
+```bash
+node pruebas/correr.js
+```
+
+Prueba el motor paso a paso, el currículo, cada plantilla de problema y el reto. Debe terminar en `✓ … todas bien.`
+
+Para revisar la interfaz, sirve la carpeta con un servidor local:
+
+```bash
+python3 -m http.server 8080
+```
+
+Rutas útiles para probar el reproductor: `#/demo/suma/347/285`, `#/demo/division/7452/23?modo=reto`, `#/demo/cadena/sumaFracciones/1/2/1/3`, `#/demo/visuales`.
+
+## Publicar en GitHub Pages
+
+1. Crear el repositorio y subir el código (`git push`).
+2. En GitHub: **Settings → Pages → Deploy from a branch**, rama `main`, carpeta `/ (root)`.
+3. La app queda en `https://<usuario>.github.io/<repositorio>/`. El archivo `.nojekyll` evita que GitHub procese la carpeta.
+
+Al publicar una versión nueva, sube `?v=1` a `?v=2` en las etiquetas de `index.html` para que los celulares no usen archivos en caché.
+
+## Estructura
+
+```
+index.html          la página (carga los scripts en orden)
+css/                tokens de color (base.css) y estilos por parte
+js/nucleo/          estado (único que toca localStorage), voz, rutas
+js/motor/           motor verificado: suma, resta, multiplicación, división, cadenas, asistente
+js/contenido/       currículo, generadores, problemas y datos
+js/ui/              cuadrícula, teclado, reproductor, visuales, problemas, recompensas
+js/pantallas/       una pantalla por archivo
+pruebas/correr.js   pruebas del motor y del contenido
+plan/               plan de desarrollo, guion por fases y el kit de referencia
+```
+
+## Pendientes
+
+- Confirmar contra el PDF oficial del MEN la redacción de los DBA de 3.° 1-3, 4.° 8 y 5.° 11 (ver `plan/01`).
+- Probar con el niño y anotar dónde se traba.
+- Elegir la licencia del proyecto (por ahora, ninguna).
