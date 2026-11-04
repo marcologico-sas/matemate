@@ -16,8 +16,12 @@
 - [x] F4 · 2026-11-04 · Mapa por bloques, unidades con tarjetas, lecciones de 4 ejercicios (modos según plan/04 §5), estrellas, láminas, unidad completada y reto para saltar. Verificado en navegador: u00n1–u00n3 (unidad completada, u01 disponible, láminas), reto u05 (u00–u05 saltadas, u06 disponible). Pendiente: revisión visual de la pantalla de fin en F7.
 - [x] F5 · 2026-11-04 · Temas (con tarjetas bloqueadas y Mezcla), problemas en 5 momentos con reproductor, cuatro operaciones y 3 opciones de respuesta, "Arma las vueltas" con pista y menor cantidad de piezas, lámina cada 5 problemas. Verificado: problema con una operación completo; vueltas exactas y mínimas; sin scroll horizontal a 375 px. Pendiente de revisión humana: textos de los problemas.
 - [x] F6 · 2026-11-04 · Mi cuaderno (validaciones amables y motor en try/catch), álbum de 40 casillas, progreso del tutor, ajustes completos (exportar, importar, borrar con dos confirmaciones, modo tutor con confirmación, perfil). Verificado: 5 rechazos y operaciones de cuaderno, álbum a 375 px sin desbordes.
-- [ ] F7 · Pulido y publicación
+- [x] F7 · 2026-11-04 · Revisión y README listos; publicación PENDIENTE (requiere autorización: crear repo, push y Pages). Sin desbordes horizontales a 375 px en las 12 rutas; colores auxiliares movidos a base.css; sin console.log, alert/confirm ni innerHTML fuera de textoRico.
 
 ## Notas para la siguiente sesión
 
-(vacío)
+- Publicar: crear repo en GitHub, push y Pages (plan/03 §10), solo con autorización humana. Luego ?v=1 → ?v=2 si se vuelve a publicar.
+- Pendiente humano: confirmar DBA 3.° 1-3, 4.° 8, 5.° 11 contra el PDF del MEN; elegir licencia; probar con el niño.
+- Revisión que falta: recorrido completo en celular real con el dedo (solo se probó en la vista previa a 375 px); textos de problemas y de la lección con lenguaje neutro (revisión de estilo, no técnica).
+- Opcionales P2 sin hacer: manifest e íconos, edición dorada del álbum (ya hay datos), modo oscuro, más plantillas de problemas.
+- Decisiones tomadas en la sesión: el modo de cada ejercicio de problema usa "rápido" si alguna unidad que enseña esa operación está completada o saltada; el reto fallido corta la serie al primer ejercicio con error; Mi cuaderno no guarda estrellas, solo historial.
