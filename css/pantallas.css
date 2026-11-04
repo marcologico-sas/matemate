@@ -118,3 +118,23 @@
 @media (prefers-reduced-motion: reduce) {
   .unidad-fila.disponible, .estrella.on, .lamina.voltear, .gota { animation: none; }
 }
+
+/* Entrenar */
+.cuadricula-temas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tema { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 130px; color: var(--tinta); text-decoration: none; }
+.tema .icono { font-size: 2.2em; }
+.tema.bloqueado { background: #EEEDE9; color: var(--tinta-suave); box-shadow: none; }
+.tema small { font-size: .8em; }
+.pasos-problema { display: flex; gap: 6px; flex-wrap: wrap; font-size: .8em; color: var(--tinta-suave); }
+.paso-m { padding: 4px 8px; border-radius: 999px; background: #EEEDE9; }
+.paso-m.actual { background: var(--primario); color: #fff; font-weight: 800; }
+.problema-visuales { align-items: flex-start; }
+.enunciado-problema { font-size: 1.1em; margin: 0; }
+.planteamiento { font-size: 1.6em; font-weight: 800; text-align: center; }
+.pistas { display: flex; flex-wrap: wrap; gap: 6px; }
+.respuesta { width: 100%; text-align: left; }
+.vueltas { gap: 12px; }
+.vueltas-mano { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; padding: 8px; border-radius: var(--radio-chico); background: var(--fondo); }
+.vueltas-caja { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pieza-btn { border: 0; background: none; padding: 0; cursor: pointer; }
+.pieza-btn .billete, .pieza-btn .moneda { box-shadow: var(--sombra); }
