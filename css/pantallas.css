@@ -138,3 +138,56 @@
 .vueltas-caja { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .pieza-btn { border: 0; background: none; padding: 0; cursor: pointer; }
 .pieza-btn .billete, .pieza-btn .moneda { box-shadow: var(--sombra); }
+
+/* Mi cuaderno */
+.cuaderno-entrada { gap: 12px; }
+.caja-numero {
+  min-width: 46%;
+  min-height: 72px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 1.6em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+  color: var(--lapiz);
+  border: 2px dashed var(--tinta-suave);
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+.caja-numero.activa { border: 3px solid var(--primario); background: var(--activo); }
+.cuaderno-entrada .boton.primario.grande { width: 100%; }
+
+/* Álbum */
+.rejilla-album { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.lamina-album {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  min-height: 120px;
+  border-radius: var(--radio-chico);
+  background: var(--papel);
+  border: 2px solid var(--secundario);
+  box-shadow: var(--sombra);
+  font-size: .8em;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+}
+.lamina-album .lamina-emoji { font-size: 2em; line-height: 1.1; }
+.lamina-album.falta { background: #EEEDE9; border: 2px dashed var(--rejilla); box-shadow: none; color: var(--tinta-suave); justify-content: center; }
+.lamina-album .signo-pregunta { font-size: 2em; font-weight: 800; color: var(--rejilla); }
+@media (min-width: 900px) { .rejilla-album { grid-template-columns: repeat(8, 1fr); } }
+
+/* Progreso (tutor) */
+.progreso .fila-progreso { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.barra-pct { height: 10px; border-radius: 5px; background: var(--rejilla); overflow: hidden; margin-top: 4px; }
+.barra-pct span { display: block; height: 100%; background: var(--primario); }
+
+/* Ajustes */
+.ajuste-fila { justify-content: space-between; }
+.ajuste-fila > span { flex: 1; min-width: 180px; }
+.avatar { min-width: 56px; font-size: 1.6em; padding: 0; }
+.progreso h2, .tarjeta h2 { font-size: 1.1em; margin-bottom: .25em; }

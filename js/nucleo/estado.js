@@ -69,6 +69,11 @@
     guardar();
   }
 
+  function cambiarPerfil({ nombre, avatar }) {
+    estado.perfil = Object.assign({}, estado.perfil, { nombre, avatar });
+    guardar();
+  }
+
   function ajuste(clave) { return estado.ajustes[clave]; }
 
   function cambiarAjuste(clave, valor) {
@@ -174,6 +179,12 @@
     guardar();
   }
 
+  // Anota una actividad libre (p. ej. Mi cuaderno) en el historial
+  function registrarActividad(registro) {
+    registrarHistorial(registro);
+    guardar();
+  }
+
   function exportar() {
     return JSON.stringify(estado, null, 2);
   }
@@ -199,9 +210,9 @@
   estado = cargar();
 
   MM.estado = {
-    get, crearPerfil, ajuste, cambiarAjuste, estadoUnidad, estadoNivel, unidadDe,
+    get, crearPerfil, cambiarPerfil, ajuste, cambiarAjuste, estadoUnidad, estadoNivel, unidadDe,
     registrarEjercicio, registrarPaso, darLamina, completarNivel, saltarHasta,
-    siguienteRecomendado, registrarProblema, marcarTarjetasVistas, exportar, importar, borrarTodo,
+    siguienteRecomendado, registrarProblema, registrarActividad, marcarTarjetasVistas, exportar, importar, borrarTodo,
     get sinGuardar() { return sinGuardar; }
   };
 })(globalThis.MM = globalThis.MM || {});
