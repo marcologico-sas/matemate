@@ -1,1 +1,55 @@
-/* MateMate · css/visuales.css — se completa en las fases siguientes. Colores solo desde variables de base.css. */
+/* MateMate · css/visuales.css
+   Catálogo de dibujos: cantidades, números, fracciones, dinero. Colores de lugares desde base.css. */
+.visual {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: var(--letra);
+}
+.visual.vacio { font-size: 2em; }
+
+.montón { display: flex; flex-direction: column; gap: 4px; }
+.fila-objetos { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.fila-objetos.envolver { max-width: 320px; }
+.obj { font-size: 1.5em; line-height: 1; }
+.obj.quitado { opacity: .35; position: relative; }
+.obj.quitado::after { content: "✕"; position: absolute; inset: 0; text-align: center; color: var(--error); font-size: .9em; }
+.numero-grande { font-size: 2.2em; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
+.numero-grande.chico { font-size: 1.3em; }
+.burbuja { display: flex; padding: 8px; border-radius: var(--radio); background: var(--secundario-claro); }
+.burbuja.c1 { background: #E3F5EC; }
+.burbuja.c2 { background: #FDEBDC; }
+.burbuja.c3 { background: #EFE3FB; }
+.burbuja.c4 { background: #FBE3EF; }
+.burbuja.c5 { background: #DFF3F3; }
+.signo { font-size: 1.8em; font-weight: 800; color: var(--tinta-suave); }
+.barra-total { display: flex; width: 240px; max-width: 100%; height: 26px; border-radius: 8px; overflow: hidden; }
+.parte-que-queda { background: var(--primario); }
+.parte-quitada { background: var(--rejilla); }
+.barra-vertical { width: 36px; background: var(--secundario); border-radius: 6px; }
+.lado { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rejilla-arreglo { display: grid; gap: 4px; }
+.rejilla-arreglo .obj { font-size: 1.1em; }
+.tabla-ficha { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 6px; width: 100%; max-width: 320px; }
+.ficha { padding: 6px 8px; border-radius: var(--radio-chico); background: var(--papel); box-shadow: var(--sombra); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ficha.ok { background: var(--primario-claro); outline: 2px solid var(--primario); }
+.ficha.pasado { opacity: .45; }
+
+/* Bloques base 10 */
+.bloques { flex-direction: column; align-items: stretch; }
+.fila-bloques { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fila-bloques .etiqueta { min-width: 110px; }
+.piezas { display: flex; gap: 4px; flex-wrap: wrap; }
+.bloque { display: inline-block; background: var(--l0); border-radius: 3px; }
+.bloque.cubito { width: 12px; height: 12px; }
+.bloque.barra { width: 6px; height: 40px; }
+.bloque.placa { width: 40px; height: 40px; }
+.bloque.cubo { width: 52px; height: 52px; border-radius: 6px; }
+.bloque.l0 { background: var(--l0); }
+.bloque.l1 { background: var(--l1); }
+.bloque.l2 { background: var(--l2); }
+.bloque.l3 { background: var(--l3); }

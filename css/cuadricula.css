@@ -1,1 +1,196 @@
-/* MateMate · css/cuadricula.css — se completa en las fases siguientes. Colores solo desde variables de base.css. */
+/* MateMate · css/cuadricula.css
+   La hoja cuadriculada, el reproductor y el teclado. Colores solo desde base.css. */
+
+/* ----- Cuadrícula ----- */
+.cuadricula {
+  display: inline-grid;
+  gap: 0;
+  background: var(--papel);
+  padding: 8px;
+  border-radius: var(--radio-chico);
+  font-variant-numeric: tabular-nums;
+  font-size: calc(var(--celda) * .55);
+  font-weight: 700;
+  line-height: 1;
+}
+.cuadricula .sigla {
+  font-size: .5em;
+  text-align: center;
+  color: var(--tinta-suave);
+  font-weight: 800;
+  align-self: end;
+}
+.cuadricula .celda {
+  width: var(--celda);
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  outline: 1px solid var(--rejilla);
+  color: var(--tinta);
+  transition: background .2s;
+}
+.cuadricula .celda.l0 { background: color-mix(in srgb, var(--l0) 8%, transparent); }
+.cuadricula .celda.l1 { background: color-mix(in srgb, var(--l1) 8%, transparent); }
+.cuadricula .celda.l2 { background: color-mix(in srgb, var(--l2) 8%, transparent); }
+.cuadricula .celda.l3 { background: color-mix(in srgb, var(--l3) 8%, transparent); }
+.cuadricula .celda.l4 { background: color-mix(in srgb, var(--l4) 8%, transparent); }
+.cuadricula .celda.l5 { background: color-mix(in srgb, var(--l5) 8%, transparent); }
+.cuadricula .sigla.l0 { color: var(--l0); }
+.cuadricula .sigla.l1 { color: var(--l1); }
+.cuadricula .sigla.l2 { color: var(--l2); }
+.cuadricula .sigla.l3 { color: var(--l3); }
+.cuadricula .sigla.l4 { color: var(--l4); }
+.cuadricula .sigla.l5 { color: var(--l5); }
+.cuadricula .t-signo { color: var(--tinta-suave); }
+.cuadricula .t-fijo { color: var(--tinta); }
+.cuadricula .t-entrada .valor,
+.cuadricula .escrita { color: var(--lapiz); }
+.cuadricula .t-entrada.vacia { outline: 1px dashed #B8C2D6; outline-offset: -4px; }
+.cuadricula .t-lleva { font-size: .7em; color: var(--lleva); outline: none; }
+.cuadricula .t-lleva.resaltada { background: var(--resaltado); }
+.cuadricula .t-lleva .valor { color: var(--lleva); }
+.cuadricula .prefijo {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: .45em;
+  color: var(--lleva);
+}
+.cuadricula .coma {
+  position: absolute;
+  right: -.25em;
+  bottom: -.1em;
+  font-size: 1.2em;
+}
+.cuadricula .marca { position: absolute; bottom: 0; font-size: .4em; color: var(--tinta-suave); }
+.cuadricula .tachado::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 3px;
+  background: var(--ayuda);
+  transform: rotate(-30deg);
+  border-radius: 2px;
+}
+.cuadricula .tachado { opacity: .45; }
+.cuadricula .linea-abajo { border-bottom: 3px solid var(--tinta); }
+.cuadricula .linea-izq { border-left: 3px solid var(--tinta); }
+.cuadricula .activa { background: var(--activo); }
+.cuadricula .activa.vacia::after {
+  content: "";
+  width: 2px;
+  height: 60%;
+  background: var(--lapiz);
+  animation: parpadeo 1s steps(2, start) infinite;
+}
+.cuadricula .resaltada { background: var(--resaltado); }
+.cuadricula .ok { animation: destello .4s ease-out; }
+.cuadricula .error { animation: sacudida .3s; box-shadow: inset 0 0 0 2px var(--error); }
+.cuadricula .revelada { color: var(--ayuda); }
+.cuadricula.estatica .celda { outline-color: var(--rejilla); }
+
+@keyframes parpadeo { to { visibility: hidden; } }
+@keyframes destello { from { background: #C9F2D9; } to { background: transparent; } }
+@keyframes sacudida {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* ----- Reproductor ----- */
+.reproductor { display: flex; flex-direction: column; gap: 12px; }
+.rep-cabecera { display: flex; align-items: center; gap: 8px; }
+.rep-cabecera .titulo { flex: 1; font-weight: 800; text-align: center; }
+.rep-progreso { height: 8px; border-radius: 4px; background: var(--rejilla); overflow: hidden; }
+.rep-progreso > span { display: block; height: 100%; background: var(--primario); transition: width .3s; }
+.rep-contador { font-size: .85em; color: var(--tinta-suave); text-align: right; }
+.rep-trabajo {
+  background: var(--papel);
+  border-radius: var(--radio);
+  padding: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+  box-shadow: var(--sombra);
+}
+.rep-trabajo .cuadricula { display: inline-grid; }
+.rep-asistente { display: flex; flex-direction: column; gap: 10px; }
+.rep-burbuja {
+  background: var(--secundario-claro);
+  border-radius: var(--radio);
+  padding: 12px 14px;
+  position: relative;
+}
+.rep-burbuja.ayuda { background: var(--ayuda-claro); }
+.rep-burbuja p { margin: 0; }
+.rep-mini { font-size: 1.2em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rep-cajita {
+  display: inline-block;
+  min-width: 2.2em;
+  min-height: 1.6em;
+  padding: 0 .3em;
+  border: 2px dashed var(--tinta-suave);
+  border-radius: var(--radio-chico);
+  text-align: center;
+  background: #fff;
+  vertical-align: middle;
+}
+.rep-cajita.revelada { color: var(--ayuda); border-style: solid; border-color: var(--ayuda); }
+.rep-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rep-opciones .boton { width: 100%; }
+.rep-pista { display: flex; justify-content: center; }
+.rep-controles { display: flex; flex-direction: column; gap: 10px; }
+.rep-botones { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+.rep-resultado {
+  font-size: 1.3em;
+  font-weight: 800;
+  text-align: center;
+  color: var(--primario);
+}
+
+/* ----- Teclado ----- */
+.teclado { display: flex; flex-direction: column; gap: 8px; }
+.teclado-filas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tecla {
+  min-height: 56px;
+  font: inherit;
+  font-size: 1.4em;
+  font-weight: 800;
+  border: 0;
+  border-radius: var(--radio-chico);
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+.tecla:active { transform: translateY(2px); box-shadow: none; }
+.tecla:disabled { opacity: .35; cursor: default; }
+.tecla.borrar { color: var(--tinta-suave); }
+.teclado .comprobar {
+  grid-column: 1 / -1;
+  background: var(--primario);
+  color: #fff;
+  min-height: 60px;
+}
+.teclado .teclado-filas + .comprobar,
+.teclado > .comprobar { width: 100%; }
+.teclado > .tecla.comprobar { grid-column: auto; }
+
+/* Dos columnas en computador */
+@media (min-width: 900px) {
+  .reproductor.dos-columnas {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+  .reproductor.dos-columnas .rep-cabecera { grid-column: 1 / -1; }
+  .reproductor.dos-columnas .rep-trabajo { grid-column: 1; grid-row: 2 / span 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuadricula .ok, .cuadricula .error, .cuadricula .activa.vacia::after { animation: none; }
+}
