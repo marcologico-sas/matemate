@@ -17,7 +17,7 @@
   R('#/aprender', MM.pantallas.aprender || pronto);
   R('#/unidad/:id', MM.pantallas.unidad || pronto);
   R('#/nivel/:id', MM.pantallas.nivel || pronto);
-  R('#/reto/:id', MM.pantallas.nivel || pronto);
+  R('#/reto/:id', MM.pantallas.reto || pronto);
   R('#/entrenar', MM.pantallas.entrenar || pronto);
   R('#/entrenar/:tema', MM.pantallas.problema || pronto);
   R('#/cuaderno', MM.pantallas.cuaderno || pronto);

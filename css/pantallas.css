@@ -30,3 +30,91 @@
 @media (min-width: 900px) {
   .cuadricula-areas { gap: 16px; }
 }
+
+/* Mapa de la ruta (Aprender) */
+.bloque-ruta h2 { margin-top: 8px; }
+.unidad-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--papel);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  color: var(--tinta);
+  text-decoration: none;
+  min-height: 60px;
+}
+.unidad-fila .texto { flex: 1; display: flex; flex-direction: column; }
+.unidad-fila .texto small { color: var(--tinta-suave); }
+.unidad-fila .icono { font-size: 1.6em; }
+.unidad-fila.disponible { outline: 3px solid var(--primario); animation: latido 2.4s ease-in-out infinite; }
+.unidad-fila.completada { background: var(--primario-claro); }
+.unidad-fila.saltada { background: #F3F1EC; color: var(--tinta-suave); }
+.unidad-fila.bloqueada { opacity: .75; }
+.unidad-fila .estado { font-size: 1.2em; min-width: 1.5em; text-align: center; }
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--secundario-claro);
+  color: var(--secundario);
+  font-weight: 800;
+  font-size: .85em;
+}
+@keyframes latido { 0%, 100% { box-shadow: var(--sombra); } 50% { box-shadow: 0 0 0 6px rgba(30, 127, 79, .18); } }
+
+/* Unidad y lección */
+.carrusel { display: flex; flex-direction: column; gap: 8px; }
+.tarjeta-visual { display: flex; justify-content: center; min-height: 140px; align-items: center; }
+.tarjeta-texto { font-size: 1.15em; margin: 0; }
+.puntos { display: flex; gap: 6px; justify-content: center; }
+.punto { width: 8px; height: 8px; border-radius: 50%; background: var(--rejilla); }
+.punto.activo { background: var(--primario); }
+.nivel-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  color: var(--tinta);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rejilla);
+  padding: 6px 0;
+}
+.nivel-fila:last-child { border-bottom: 0; }
+.nivel-fila .numero { font-weight: 800; color: var(--tinta-suave); width: 1.4em; }
+.nivel-fila .texto { flex: 1; }
+.fin-nivel { gap: 12px; }
+
+/* Estrellas y láminas */
+.estrellas { display: flex; gap: 6px; justify-content: center; font-size: 2em; }
+.estrella.on { animation: aparece .4s ease-out both; }
+.estrella.off { opacity: .35; }
+@keyframes aparece { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.lluvia { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
+.gota { position: absolute; top: -40px; font-size: 1.6em; animation: caer 1.5s linear forwards; }
+@keyframes caer { to { transform: translateY(110vh) rotate(260deg); } }
+.lamina {
+  width: 128px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+  border-radius: var(--radio);
+  background: var(--papel);
+  border: 3px solid var(--secundario);
+  box-shadow: var(--sombra);
+  font-weight: 700;
+}
+.lamina.dorada { border-color: var(--estrella); background: #FFF7D1; }
+.lamina.voltear { animation: voltear .6s ease-out both; }
+.lamina-emoji { font-size: 2.6em; line-height: 1.1; }
+.lamina-numero { font-size: .85em; color: var(--tinta-suave); }
+.lamina-nombre { font-size: .9em; }
+.lamina-posicion { font-size: .75em; color: var(--tinta-suave); }
+@keyframes voltear { from { transform: rotateY(90deg); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .unidad-fila.disponible, .estrella.on, .lamina.voltear, .gota { animation: none; }
+}
