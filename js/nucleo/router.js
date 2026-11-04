@@ -1,6 +1,75 @@
-/* MateMate · js/nucleo/router.js
-   Rutas con hash (#/unidad/:id). Llama a las pantallas. */
+/* MateMate · nucleo/router.js
+   Rutas con hash (#/unidad/u04). Al cambiar de ruta: sale de la pantalla anterior, calla la
+   voz, vacía #app, sube el scroll y muestra la nueva. Sin perfil → #/bienvenida.
+   Un patrón puede terminar en ':resto*' para capturar varios segmentos (la demo). */
 (function (MM) {
   'use strict';
-  MM.router = {};
+  const rutas = [];
+  let actual = null;
+
+  function registrar(patron, pantalla) {
+    const partes = patron.replace(/^#\/?/, '').split('/').filter(Boolean);
+    rutas.push({ patron, partes, pantalla });
+  }
+
+  function casar(hash) {
+    const segs = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    for (const r of rutas) {
+      const params = {};
+      let ok = true;
+      for (let i = 0; i < r.partes.length; i++) {
+        const p = r.partes[i];
+        if (p.startsWith(':') && p.endsWith('*')) {
+          params[p.slice(1, -1)] = segs.slice(i);
+          return { ruta: r, params };
+        }
+        if (p.startsWith(':')) {
+          if (segs[i] === undefined) { ok = false; break; }
+          params[p.slice(1)] = segs[i];
+        } else if (segs[i] !== p) { ok = false; break; }
+      }
+      if (ok && segs.length === r.partes.length) return { ruta: r, params };
+    }
+    return null;
+  }
+
+  function ir(ruta) {
+    if (location.hash === ruta) { mostrar(); return; }
+    location.hash = ruta;
+  }
+
+  function mostrar() {
+    const app = document.getElementById('app');
+    let hash = location.hash || '#/';
+    if (!MM.estado.get().perfil && hash !== '#/bienvenida') {
+      location.replace('#/bienvenida');
+      return;
+    }
+    const encontrado = casar(hash);
+    if (actual && actual.pantalla && actual.pantalla.salir) {
+      try { actual.pantalla.salir(); } catch (e) { console.error(e); }
+    }
+    MM.voz.callar();
+    app.textContent = '';
+    window.scrollTo(0, 0);
+    if (!encontrado) {
+      actual = { pantalla: MM.pantallas.inicio };
+      MM.pantallas.inicio.mostrar({}, app);
+      return;
+    }
+    actual = { pantalla: encontrado.ruta.pantalla };
+    try {
+      encontrado.ruta.pantalla.mostrar(encontrado.params, app);
+    } catch (e) {
+      console.error(e);
+      app.textContent = 'Algo no salió bien. Vuelve al inicio con el botón 🏠.';
+    }
+  }
+
+  function iniciar() {
+    window.addEventListener('hashchange', mostrar);
+    mostrar();
+  }
+
+  MM.router = { registrar, ir, iniciar, casar };
 })(globalThis.MM = globalThis.MM || {});

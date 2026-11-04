@@ -1,1 +1,153 @@
-/* MateMate · css/base.css — se completa en las fases siguientes. Colores solo desde variables de base.css. */
+/* MateMate · css/base.css
+   Tokens de color, tipografía, botones, tarjetas, barra superior y utilidades.
+   Todo color de la app sale de estas variables (plan/02 §4). */
+:root {
+  --fondo: #FFF8EC;
+  --papel: #FFFFFF;
+  --rejilla: #D6E2F3;
+  --tinta: #1F2A44;
+  --tinta-suave: #5B6478;
+  --lapiz: #2554C7;
+  --lleva: #D9480F;
+  --primario: #1E7F4F;
+  --primario-claro: #DDF2E6;
+  --secundario: #2563C9;
+  --secundario-claro: #E3ECFB;
+  --estrella: #F2B705;
+  --exito: #2E9D5B;
+  --ayuda: #E8833A;
+  --ayuda-claro: #FDEBDC;
+  --error: #C9452F;
+  --activo: #FFF1B8;
+  --resaltado: #FFF8D6;
+  --l0: #2563C9; --l1: #1E9E5A; --l2: #E07A16; --l3: #8B3FD1; --l4: #C2337A;
+  --l5: #0F8B8D; --l6: #6B5B2E; --ld1: #4F7CAC; --ld2: #7A9E3B; --ld3: #9C6B30;
+  --radio: 14px;
+  --radio-chico: 8px;
+  --sombra: 0 2px 0 rgba(31, 42, 68, .12), 0 6px 16px rgba(31, 42, 68, .08);
+  --celda: clamp(32px, 9vw, 56px);
+  --letra: 18px;
+  --fuente: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+html.letra-grande { --letra: 21px; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: var(--letra);
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  min-height: 100vh;
+}
+
+a { color: var(--secundario); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 1.6em; }
+h2 { font-size: 1.3em; }
+p { margin: 0 0 .75em; }
+.numero { font-variant-numeric: tabular-nums; }
+
+/* Botones: alto mínimo 52 px para tocar con el dedo */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--radio);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  color: var(--tinta);
+  background: var(--papel);
+}
+.boton:active { transform: translateY(2px); box-shadow: none; }
+.boton.primario { background: var(--primario); color: #fff; }
+.boton.secundario { background: var(--secundario-claro); color: var(--secundario); }
+.boton.fantasma { background: transparent; box-shadow: none; color: var(--tinta-suave); }
+.boton.grande { min-height: 64px; font-size: 1.15em; width: 100%; }
+.boton:disabled { opacity: .5; cursor: default; }
+
+/* Tarjetas */
+.tarjeta {
+  background: var(--papel);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 16px;
+}
+
+/* Barra superior: ← Volver · título · 🏠 */
+.barra-superior {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px 0;
+  position: sticky;
+  top: 0;
+  background: var(--fondo);
+  z-index: 5;
+}
+.barra-superior .titulo {
+  flex: 1;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Utilidades */
+.fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.columna { display: flex; flex-direction: column; gap: 12px; }
+.centro { text-align: center; align-items: center; }
+.oculto { display: none !important; }
+.cuadricula-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Franja de aviso (guardado en memoria) */
+.aviso {
+  background: var(--ayuda-claro);
+  color: var(--tinta);
+  border-radius: var(--radio-chico);
+  padding: 8px 12px;
+  font-size: .9em;
+}
+
+/* Foco visible */
+:focus-visible { outline: 3px solid var(--secundario); outline-offset: 2px; }
+
+/* Diálogo modal propio */
+.dialogo-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 42, 68, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+.dialogo { max-width: 440px; width: 100%; }
+.dialogo-botones { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

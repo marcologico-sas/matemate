@@ -10,7 +10,7 @@
 ## Implementación
 
 - [x] F0 · 2026-11-04 · Estructura, kit copiado sin cambios, pruebas en verde, index.html con todas las etiquetas, vista previa sin errores de consola.
-- [ ] F1 · Base: estilos, estado, rutas, voz, bienvenida, inicio
+- [x] F1 · 2026-11-04 · Estilos base, estado (API completa de 03 §6), rutas, voz, bienvenida, inicio, ajustes básicos. Verificado en 375 px y 1280 px sin errores de consola. Pendiente: ajustes completos (F6).
 - [ ] F2 · Cuadrícula, teclado y reproductor vertical
 - [ ] F3 · Cadenas y catálogo de visuales
 - [ ] F4 · Aprender: mapa, unidades, lecciones, recompensas, reto
