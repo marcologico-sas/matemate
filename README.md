@@ -7,9 +7,10 @@ Está pensada para un niño de 10 años que se está reincorporando al colegio, 
 ## Qué tiene
 
 - **📚 Aprender**: una ruta gradual (repaso → 3.° → 4.° → 5.°) con 25 unidades y 86 niveles. Cada nivel tiene 4 ejercicios, y el último es un reto sin ayuda.
-- **⚽ Entrenar**: problemas de la vida diaria (tienda, vueltas, álbum, compartir, fútbol, Mundiales), resueltos en cinco momentos, con dibujos y voz.
+- **🦖 Entrenar**: problemas de la vida diaria (tienda, vueltas, fútbol, Mundiales) y misiones del mundo dinosaurio (visita al museo, dinoálbum, fiesta, expedición de fósiles, gigantes y récords, viaje en el tiempo, cuidar la manada), resueltos en cinco momentos, con dibujos y voz.
 - **🧮 Mi cuaderno**: escribe una operación de la tarea y la resolvemos paso a paso.
-- **📒 Mi álbum**: láminas que se ganan practicando, sin castigos.
+- **🦕 Mi dinoálbum**: 40 láminas de dinosaurios y reptiles prehistóricos ordenadas por era, con ficha (dieta, cuándo vivió y su tamaño comparado contigo). Se ganan practicando, sin castigos.
+- **Mundo dinosaurio**: Rex 🦖 es el guía; la ruta va del nido al Triásico, Jurásico y Cretácico; rango de la expedición por estrellas (🥚 → 🦖) y un dato curioso cada día. Medidas y edades son aproximadas (`js/contenido/dinos.js`).
 - **📈 Progreso (tutor)**: para el acudiente o el docente.
 
 ## Cómo abrirla

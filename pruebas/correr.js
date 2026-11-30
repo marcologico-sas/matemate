@@ -16,7 +16,7 @@ function cargar(nombre) {
   if (!ruta) throw new Error('No encuentro ' + nombre + '.js en ' + CARPETAS.join(', '));
   require(ruta);
 }
-['util', 'cuadricula', 'suma', 'resta', 'multiplicacion', 'division', 'reto', 'diagnostico', 'cadenas', 'generadores', 'curriculo', 'datos', 'problemas']
+['util', 'cuadricula', 'suma', 'resta', 'multiplicacion', 'division', 'reto', 'diagnostico', 'cadenas', 'generadores', 'curriculo', 'datos', 'dinos', 'problemas', 'problemas-dino']
   .forEach(cargar);
 const MM = globalThis.MM, C = MM.cuadricula, U = MM.util;
 
@@ -263,7 +263,7 @@ console.log(`  ${MM.CURRICULO.length} unidades, ${nNiveles} niveles.`);
 
 // ---------------- Problemas cotidianos ----------------
 console.log('Problemas: cada plantilla crea instancias que se pueden resolver…');
-const VISUALES_PROBLEMA = VISUALES.concat(['producto', 'dinero', 'personas', 'album', 'tablaDatos']);
+const VISUALES_PROBLEMA = VISUALES.concat(['producto', 'dinero', 'personas', 'album', 'tablaDatos', 'tamanos']);
 const unidades = new Set(MM.CURRICULO.map(u => u.id));
 const idsProblemas = new Set();
 MM.PROBLEMAS.forEach(pl => {
@@ -295,6 +295,18 @@ MM.PROBLEMAS.forEach(pl => {
   }
 });
 console.log(`  ${MM.PROBLEMAS.length} plantillas en ${MM.TEMAS.length} temas.`);
+
+// ---------------- Mundo dinosaurio ----------------
+console.log('Dinoálbum, eras y rangos…');
+ok(MM.DATOS.LAMINAS.length === 40 && MM.DATOS.LAMINAS === MM.DATOS.DINOS, 'el dinoálbum debe tener 40 láminas');
+MM.DATOS.LAMINAS.forEach((l, i) => {
+  ok(l.n === i + 1 && l.emoji && l.nombre && l.posicion && !malo(l.posicion), `lámina ${i + 1} incompleta`);
+  ok(MM.DATOS.ERAS.some(e => e.id === l.era), `lámina ${l.nombre}: era desconocida`);
+  ok(MM.DATOS.eraDe(l.hace).id === l.era, `lámina ${l.nombre}: ${l.hace} millones no cae en su era`);
+  ok(l.largo === null || l.largo > 0, `lámina ${l.nombre}: largo inválido`);
+});
+ok(MM.DATOS.rangoDe(0).actual.nombre === 'Huevo' && MM.DATOS.rangoDe(35).actual.nombre === 'Rastreo de huellas' && MM.DATOS.rangoDe(999).siguiente === null, 'rangos por estrellas');
+ok(MM.DATOS.DATOS_DINO.every(t => typeof t === 'string' && t.length > 10), 'datos curiosos');
 
 // ---------------- Voz ----------------
 [['[3/4] de $2.000', 'tres cuartos de 2000 pesos'], ['5^2 + 2^3', '5 al cuadrado más 2 al cubo'], ['1.250.000 − 3 = ?', '1250000 menos 3 es igual a ?'],

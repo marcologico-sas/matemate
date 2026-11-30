@@ -25,7 +25,7 @@
     {
       id: 'u00', bloque: 'calentamiento', icono: '🧱', titulo: 'Decenas y unidades', dba: ['Repaso de 1.° y 2.°'],
       tarjetas: [
-        T('Contar de uno en uno es lento. Por eso agrupamos de a 10: un grupo de 10 se llama DECENA.', { tipo: 'objetos', emoji: '⚽', cantidad: 23 }),
+        T('Contar de uno en uno es lento. Por eso agrupamos de a 10: un grupo de 10 se llama DECENA. Aquí hay 23 huesos de dinosaurio.', { tipo: 'objetos', emoji: '🦴', cantidad: 23 }),
         T('En 23 hay 2 decenas y 3 unidades sueltas.', { tipo: 'bloques', numero: 23 }),
         T('Cada cifra tiene su casa. La de la derecha es la de las unidades (U). La de su izquierda, la de las decenas (D).', { tipo: 'tablaPosicional', numero: 23 })
       ],
@@ -36,10 +36,10 @@
       ]
     },
     {
-      id: 'u01', bloque: 'calentamiento', icono: '🌱', titulo: 'Sumas y restas sin llevar', dba: ['Repaso de 1.° y 2.°'],
+      id: 'u01', bloque: 'calentamiento', icono: '🥚', titulo: 'Sumas y restas sin llevar', dba: ['Repaso de 1.° y 2.°'],
       tarjetas: [
-        T('Sumar es juntar: 4 balones y 3 balones son 7 balones.', { tipo: 'puntos', grupos: [4, 3], emoji: '⚽' }),
-        T('Restar es quitar: si tienes 9 dulces y te comes 4, te quedan 5.', { tipo: 'quitar', total: 9, quitar: 4, emoji: '🍬' }),
+        T('Sumar es juntar: 4 dinosaurios y 3 dinosaurios son 7 dinosaurios.', { tipo: 'puntos', grupos: [4, 3], emoji: '🦕' }),
+        T('Restar es quitar: si en un nido hay 9 huevos y nacen 4 crías, quedan 5 huevos.', { tipo: 'quitar', total: 9, quitar: 4, emoji: '🥚' }),
         T('Con números de dos cifras se escribe uno debajo del otro: unidades con unidades y decenas con decenas. Siempre se empieza por la derecha.', op('suma', ['42', '35']))
       ],
       niveles: [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      id: 'u02', bloque: 'calentamiento', icono: '🔢', titulo: 'Contar de 2 en 2, de 5 en 5 y de 10 en 10', dba: ['Repaso de 2.°'],
+      id: 'u02', bloque: 'calentamiento', icono: '🐾', titulo: 'Contar de 2 en 2, de 5 en 5 y de 10 en 10', dba: ['Repaso de 2.°'],
       tarjetas: [
         T('Las medias vienen de a 2. Para contar pares: 2, 4, 6, 8…', { tipo: 'serie', valores: [2, 4, 6, 8] }),
         T('Una mano tiene 5 dedos. Para contar manos: 5, 10, 15, 20…', { tipo: 'serie', valores: [5, 10, 15, 20] }),
@@ -64,7 +64,7 @@
 
     // ===================== TERCERO =====================
     {
-      id: 'u03', bloque: 'tercero', icono: '🏟️', titulo: 'Números hasta 9.999', dba: ['3.° DBA 1', '3.° DBA 2', '3.° DBA 3'],
+      id: 'u03', bloque: 'tercero', icono: '🦴', titulo: 'Números hasta 9.999', dba: ['3.° DBA 1', '3.° DBA 2', '3.° DBA 3'],
       tarjetas: [
         T('10 decenas forman una centena (100). 10 centenas forman una unidad de mil (1.000).', { tipo: 'bloques', numero: 1234 }),
         T('En 3.482 hay 3 unidades de mil, 4 centenas, 8 decenas y 2 unidades.', { tipo: 'tablaPosicional', numero: 3482 }),
@@ -111,8 +111,8 @@
     {
       id: 'u06', bloque: 'tercero', icono: '✖️', titulo: 'Las tablas de multiplicar', dba: ['3.° DBA 1', '3.° DBA 2'],
       tarjetas: [
-        T('4 × 3 son 4 filas de 3. Si cuentas todo, son 12.', { tipo: 'arreglo', filas: 4, columnas: 3, emoji: '🍎' }),
-        T('El orden no cambia el resultado: 4 × 3 = 3 × 4.', { tipo: 'arreglo', filas: 3, columnas: 4, emoji: '🍎' }),
+        T('4 × 3 son 4 filas de 3. Si cuentas todos los huevos, son 12.', { tipo: 'arreglo', filas: 4, columnas: 3, emoji: '🥚' }),
+        T('El orden no cambia el resultado: 4 × 3 = 3 × 4.', { tipo: 'arreglo', filas: 3, columnas: 4, emoji: '🥚' }),
         T('Trucos: por 2 es el doble. Por 5 es la mitad de por 10. Por 9 es por 10 menos una vez. Por 10 se agrega un 0.', { tipo: 'tabla', n: 9, hasta: 10 })
       ],
       niveles: [
@@ -136,9 +136,9 @@
     {
       id: 'u08', bloque: 'tercero', icono: '➗', titulo: 'Dividir: repartir en partes iguales', dba: ['3.° DBA 1', '3.° DBA 2'],
       tarjetas: [
-        T('Dividir es repartir en partes iguales. 12 dulces entre 3 amigos: a cada uno le tocan 4.', { tipo: 'reparto', total: 12, entre: 3, emoji: '🍬' }),
+        T('Dividir es repartir en partes iguales. 12 hojas de helecho entre 3 crías: a cada una le tocan 4.', { tipo: 'reparto', total: 12, entre: 3, emoji: '🌿' }),
         T('Dividir es lo contrario de multiplicar: 12 ÷ 3 = 4 porque 4 × 3 = 12.', { tipo: 'tabla', n: 3, hasta: 10, marca: 12 }),
-        T('A veces sobra: 14 ÷ 3 = 4 y sobran 2. Lo que sobra se llama residuo y siempre es menor que el divisor.', { tipo: 'reparto', total: 14, entre: 3, emoji: '🍬' }),
+        T('A veces sobra: 14 ÷ 3 = 4 y sobran 2. Lo que sobra se llama residuo y siempre es menor que el divisor.', { tipo: 'reparto', total: 14, entre: 3, emoji: '🌿' }),
         T('En el cuaderno: lo que se reparte va a la izquierda, el divisor a la derecha y el resultado (cociente) debajo del divisor.', op('division', ['84', '4']))
       ],
       niveles: [
@@ -162,7 +162,7 @@
 
     // ===================== CUARTO =====================
     {
-      id: 'u10', bloque: 'cuarto', icono: '🏙️', titulo: 'Números hasta 999.999', dba: ['4.° DBA 2'],
+      id: 'u10', bloque: 'cuarto', icono: '🦕', titulo: 'Números hasta 999.999', dba: ['4.° DBA 2'],
       tarjetas: [
         T('Después de las unidades de mil vienen las decenas de mil y las centenas de mil. El punto separa de tres en tres: 245.380.', { tipo: 'tablaPosicional', numero: 245380 }),
         T('Se lee por grupos: 245.380 se lee "doscientos cuarenta y cinco MIL trescientos ochenta".', { tipo: 'tablaPosicional', numero: 245380 })
@@ -228,7 +228,7 @@
     {
       id: 'u15', bloque: 'cuarto', icono: '🍫', titulo: 'Fracciones', dba: ['4.° DBA 1', '4.° DBA 3'],
       tarjetas: [
-        T('Una fracción sirve para tomar parte de una cantidad: [1/4] de 12 es repartir 12 en 4 grupos y tomar uno.', { tipo: 'grupos', emoji: '🃏', grupos: 4, porGrupo: 3, marcar: 1 }),
+        T('Una fracción sirve para tomar parte de una cantidad: [1/4] de 12 es repartir 12 en 4 grupos y tomar uno.', { tipo: 'grupos', emoji: '🦴', grupos: 4, porGrupo: 3, marcar: 1 }),
         T('Fracciones equivalentes valen lo mismo aunque se vean distintas: [1/2] = [2/4].', { tipo: 'fracciones', items: [{ n: 1, d: 2 }, { n: 2, d: 4 }], signo: '=' }),
         T('Simplificar es dividir arriba y abajo entre el mismo número: [6/8] = [3/4].', { tipo: 'fracciones', items: [{ n: 6, d: 8 }, { n: 3, d: 4 }], signo: '=' }),
         T('Con el mismo denominador se suma solo lo de arriba: [2/7] + [3/7] = [5/7].', { tipo: 'fracciones', items: [{ n: 2, d: 7 }, { n: 3, d: 7 }], signo: '+' })
@@ -271,9 +271,10 @@
 
     // ===================== QUINTO =====================
     {
-      id: 'u18', bloque: 'quinto', icono: '🌎', titulo: 'Millones', dba: ['5.° DBA 1'],
+      id: 'u18', bloque: 'quinto', icono: '☄️', titulo: 'Millones', dba: ['5.° DBA 1'],
       tarjetas: [
         T('Mil veces mil es un millón: 1.000.000. ¡Tiene 6 ceros!', { tipo: 'tablaPosicional', numero: 1000000 }),
+        T('Los últimos dinosaurios gigantes vivieron hace unos 66.000.000 de años: sesenta y seis millones. ¡Eso es muchísimo tiempo!', { tipo: 'tablaPosicional', numero: 66000000 }),
         T('Se lee por grupos de tres: 3.450.200 se lee "tres millones cuatrocientos cincuenta mil doscientos".', { tipo: 'tablaPosicional', numero: 3450200 })
       ],
       niveles: [

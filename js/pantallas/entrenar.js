@@ -45,9 +45,9 @@
       raiz.append(h('section', { class: 'columna' },
         h('div', { class: 'barra-superior' },
           h('a', { class: 'boton fantasma', href: '#/' }, '← Volver'),
-          h('div', { class: 'titulo' }, '⚽ Entrenar'),
+          h('div', { class: 'titulo' }, '🦖 Entrenar'),
           h('a', { class: 'boton fantasma', href: '#/', 'aria-label': 'Inicio' }, '🏠')),
-        h('p', null, 'Problemas de la vida diaria. Primero lees, luego eliges la operación.'),
+        h('p', null, 'Problemas de la vida diaria y misiones prehistóricas. Primero lees, luego eliges la operación.'),
         h('div', { class: 'cuadricula-temas' }, temas.map(tarjeta))));
     },
     salir() { MM.voz.callar(); }

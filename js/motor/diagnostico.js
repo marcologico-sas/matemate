@@ -10,7 +10,7 @@
   'use strict';
   const U = MM.util;
 
-  const ANIMO = ['¡Muy bien!', '¡Eso es!', '¡Golazo! ⚽', '¡Perfecto!', '¡Así se hace!', '¡Excelente!', '¡Bien pensado!', '¡Lo lograste!'];
+  const ANIMO = ['¡Muy bien!', '¡Eso es!', '¡Rugido de campeón! 🦖', '¡Perfecto!', '¡Así se hace!', '¡Excelente!', '¡Bien pensado!', '¡Lo lograste!'];
   const CALMA = ['Casi. Vamos a revisarlo juntos.', 'Todavía no, pero vas muy bien.', 'Mmm, miremos con calma.', 'Equivocarse también es aprender.'];
   function felicitar() { return U.elegir(ANIMO); }
 

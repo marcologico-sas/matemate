@@ -10,6 +10,8 @@
     disponible: '▶',
     bloqueada: '🔒'
   };
+  // La ruta es un viaje en el tiempo: cada bloque es una era
+  const ERA_BLOQUE = { calentamiento: '🥚 El nido', tercero: '🦎 Triásico', cuarto: '🦕 Jurásico', quinto: '🦖 Cretácico' };
 
   function niveles(u) {
     return u.niveles.filter(n => MM.estado.estadoNivel(n.id) && MM.estado.estadoNivel(n.id).estrellas >= 1).length;
@@ -41,9 +43,10 @@
       raiz.append(h('section', { class: 'columna' },
         h('div', { class: 'barra-superior' },
           h('a', { class: 'boton fantasma', href: '#/' }, '← Volver'),
-          h('div', { class: 'titulo' }, '📚 Aprender'),
+          h('div', { class: 'titulo' }, '🗺️ Aprender'),
           h('a', { class: 'boton fantasma', href: '#/', 'aria-label': 'Inicio' }, '🏠')),
         ...MM.BLOQUES.map(b => h('section', { class: 'bloque-ruta' },
+          h('p', { class: 'era-bloque era-' + b.id }, ERA_BLOQUE[b.id] || ''),
           h('h2', null, b.titulo, h('small', { class: 'etiqueta' }, ` · ${b.subtitulo}`)),
           h('div', { class: 'columna' },
             MM.CURRICULO.filter(u => u.bloque === b.id).map(fila))))));

@@ -1,6 +1,7 @@
 /* MateMate · ui/recompensas.js
-   Premios que se ven: estrellas que aparecen una a una, lluvia de ⭐⚽🎉 al terminar un nivel,
-   y la tarjeta de lámina (se voltea al aparecer). Todo se desactiva con reduce-motion. */
+   Premios que se ven: estrellas que aparecen una a una, lluvia de ⭐🦖🦴🥚 al terminar un nivel,
+   la tarjeta de lámina del dinoálbum (se voltea al aparecer) y un dato curioso de dinosaurios.
+   Todo se desactiva con reduce-motion. */
 (function (MM) {
   'use strict';
   const { h } = MM.dom;
@@ -20,7 +21,7 @@
   // Lluvia de emojis que se borra sola a los 1,5 s
   function lluvia() {
     if (reducido()) return;
-    const emojis = ['⭐', '⚽', '🎉'];
+    const emojis = ['⭐', '🦖', '🦴', '🦕', '🥚'];
     const capa = h('div', { class: 'lluvia', 'aria-hidden': 'true' },
       Array.from({ length: 20 }, (_, k) => h('span', {
         class: 'gota',
@@ -30,18 +31,26 @@
     setTimeout(() => capa.remove(), 1500);
   }
 
-  // Tarjeta de una lámina del álbum
+  // Tarjeta de una lámina del dinoálbum: el color de arriba dice la era
   function lamina(l) {
     return h('div', {
-      class: 'lamina' + (l.dorada ? ' dorada' : '') + (reducido() ? '' : ' voltear'),
+      class: 'lamina era-' + l.era + (l.dorada ? ' dorada' : '') + (reducido() ? '' : ' voltear'),
       role: 'img',
       'aria-label': `Lámina ${l.n}: ${l.nombre}, ${l.posicion}`
     },
       h('span', { class: 'lamina-emoji', 'aria-hidden': 'true' }, l.emoji),
       h('span', { class: 'lamina-numero' }, `#${l.n}`),
       h('span', { class: 'lamina-nombre' }, l.nombre),
-      h('span', { class: 'lamina-posicion' }, l.posicion));
+      h('span', { class: 'lamina-posicion' }, l.posicion),
+      h('span', { class: 'lamina-posicion' }, l.largo ? `📏 unos ${l.largo} m` : l.nota));
   }
 
-  MM.recompensas = { estrellas, lluvia, lamina };
+  // Un dato curioso al azar (o el número k de la lista, para que no cambie en cada pintada)
+  function datoDino(k) {
+    const lista = MM.DATOS.DATOS_DINO;
+    const t = k === undefined ? MM.util.elegir(lista) : lista[k % lista.length];
+    return h('p', { class: 'dato-dino' }, h('strong', null, '🦴 ¿Sabías que…? '), t);
+  }
+
+  MM.recompensas = { estrellas, lluvia, lamina, datoDino };
 })(globalThis.MM = globalThis.MM || {});

@@ -119,3 +119,13 @@
 .galeria-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .galeria-item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 @media (min-width: 700px) { .galeria-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Tamaños de dinosaurios (barras horizontales con tu altura de referencia) */
+.visual.tamanos { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; width: 100%; max-width: 520px; align-self: stretch; }
+.tamano-fila { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; align-items: center; gap: 8px; font-size: .85em; font-weight: 700; }
+.tamano-nombre { overflow-wrap: anywhere; }
+.tamano-pista { display: flex; align-items: center; gap: 6px; min-width: 0; width: 100%; }
+.tamano-carril { flex: 1; min-width: 0; }
+.tamano-barra { display: block; height: 16px; border-radius: 8px; background: var(--primario); }
+.tamano-fila.tu .tamano-barra { background: var(--ayuda); }
+.tamano-valor { white-space: nowrap; color: var(--tinta-suave); }

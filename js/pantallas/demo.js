@@ -48,6 +48,7 @@
     ['potencia', { tipo: 'potencia', base: 2, exp: 5 }], ['barras', { tipo: 'barras', valores: [4, 6, 3], etiqueta: 'goles', mostrarPromedio: true }],
     ['reparto', { tipo: 'reparto', total: 12, entre: 3, emoji: '🍪' }], ['personas 45', { tipo: 'personas', cantidad: 45 }],
     ['producto', { tipo: 'producto', emoji: '🥖', nombre: 'Pan', precio: 700 }],
+    ['tamaños', { tipo: 'tamanos', items: [{ emoji: '🦕', nombre: 'Argentinosaurio', largo: 35 }, { emoji: '🦖', nombre: 'Velociraptor', largo: 2 }] }],
     ['dinero 3200', { tipo: 'dinero', monto: 3200 }], ['dinero 100.000', { tipo: 'dinero', monto: 100000 }],
     ['álbum', { tipo: 'album', total: 40, pegadas: 12 }],
     ['tablaDatos', { tipo: 'tablaDatos', filas: [['Lunes', 12], ['Martes', 9]] }],

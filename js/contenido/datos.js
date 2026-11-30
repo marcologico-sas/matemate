@@ -45,6 +45,7 @@
     }
   };
 
+  // Álbum anterior (jugadores animales). dinos.js lo reemplaza por el dinoálbum.
   // Álbum: 40 láminas de jugadores animales (emojis de Unicode 11 o anterior, se ven en casi todos los equipos).
   const ANIMALES = [['🐯', 'Tigre'], ['🦁', 'León'], ['🐻', 'Oso'], ['🐼', 'Panda'], ['🐨', 'Koala'], ['🐸', 'Rana'], ['🐵', 'Mico'], ['🦊', 'Zorro'],
     ['🐺', 'Lobo'], ['🐗', 'Jabalí'], ['🐴', 'Caballo'], ['🦄', 'Unicornio'], ['🐝', 'Abeja'], ['🐞', 'Mariquita'], ['🐢', 'Tortuga'], ['🐙', 'Pulpo'],

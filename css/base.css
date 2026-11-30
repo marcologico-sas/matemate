@@ -44,6 +44,14 @@
   --billete-2000: #3B6FD0; --billete-5000: #8B5A2B; --billete-10000: #C8413B;
   --billete-20000: #E7862B; --billete-50000: #7B4BB8; --billete-100000: #2E9D5B;
   --moneda-1000: #E9B949;
+
+  /* mundo dinosaurio: un color por era (láminas, álbum y ruta) */
+  --era-triasico: #C2410C; --era-triasico-claro: #FDE7D8;
+  --era-jurasico: #1E7F4F; --era-jurasico-claro: #DDF2E6;
+  --era-cretacico: #2563C9; --era-cretacico-claro: #E3ECFB;
+  --era-despues: #6B5B2E; --era-despues-claro: #F1EBDA;
+  --era-nido: #C8961E; --era-nido-claro: #FFF7D1;
+  --hueso: #F4EBD9; --hueso-borde: #D8C8A8;
 }
 
 html.letra-grande { --letra: 21px; }

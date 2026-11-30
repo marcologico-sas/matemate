@@ -135,7 +135,7 @@
     }
   };
 
-  const EMOJIS = ['⚽', '🍬', '🃏', '🍎', '⭐', '🧃', '🖍️', '🏀'];
+  const EMOJIS = ['🦕', '🦖', '🥚', '🦴', '🌿', '🐾', '⚽', '⭐'];
   const DENS = [2, 3, 4, 5, 6, 8, 10, 12];
   const propia = b => intentar(() => U.azar(1, b - 1), x => U.mcd(x, b) === 1);   // numerador sin simplificar posible
 

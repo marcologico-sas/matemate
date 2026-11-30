@@ -5,7 +5,7 @@
 (function (MM) {
   'use strict';
   const { h, dialogo } = MM.dom;
-  const AVATARES = ['🦊', '🐯', '🦁', '🐼', '🐸', '🦉', '🐬', '🦄'];
+  const AVATARES = ['🦖', '🦕', '🐊', '🦎', '🐢', '🐉', '🥚', '🦴'];
 
   // Interruptor que guarda un ajuste booleano y vuelve a pintar la pantalla
   function interruptor(texto, on, alCambiar) {

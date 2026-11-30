@@ -18,9 +18,13 @@
 - [x] F6 · 2026-11-04 · Mi cuaderno (validaciones amables y motor en try/catch), álbum de 40 casillas, progreso del tutor, ajustes completos (exportar, importar, borrar con dos confirmaciones, modo tutor con confirmación, perfil). Verificado: 5 rechazos y operaciones de cuaderno, álbum a 375 px sin desbordes.
 - [x] F7 · 2026-11-04 · Revisión y README listos; publicación PENDIENTE (requiere autorización: crear repo, push y Pages). Sin desbordes horizontales a 375 px en las 12 rutas; colores auxiliares movidos a base.css; sin console.log, alert/confirm ni innerHTML fuera de textoRico.
 
+- [x] D1 · 2026-11-30 · Mundo dinosaurio: guía Rex 🦖, avatares, dinoálbum de 40 láminas por era con fichas y tamaño comparado (`contenido/dinos.js`, visual `tamanos`), rango por estrellas, dato curioso diario, ruta por eras, lecciones con ejemplos dino. Problemas: tienda, plata, fútbol y Mundial intactos; álbum y compartir pasan a dinosaurios; 27 plantillas nuevas en 5 temas (`contenido/problemas-dino.js`). Pruebas en verde (66 plantillas, 11 temas) y verificado a 375 y 1280 px sin errores de consola. Caché ?v=2.
+
 ## Notas para la siguiente sesión
 
 - Publicar: crear repo en GitHub, push y Pages (plan/03 §10), solo con autorización humana. Luego ?v=1 → ?v=2 si se vuelve a publicar.
+- Pendiente humano: revisar las medidas y edades aproximadas de `js/contenido/dinos.js` y los datos curiosos; probar el dinoálbum con el niño.
+- Nota: `js/contenido/problemas.js`, `curriculo.js`, `generadores.js` y el texto de ánimo de `motor/diagnostico.js` ya difieren de `plan/referencia/` (solo textos y emojis, a pedido del humano).
 - Pendiente humano: confirmar DBA 3.° 1-3, 4.° 8, 5.° 11 contra el PDF del MEN; elegir licencia; probar con el niño.
 - Revisión que falta: recorrido completo en celular real con el dedo (solo se probó en la vista previa a 375 px); textos de problemas y de la lección con lenguaje neutro (revisión de estilo, no técnica).
 - Opcionales P2 sin hacer: manifest e íconos, edición dorada del álbum (ya hay datos), modo oscuro, más plantillas de problemas.

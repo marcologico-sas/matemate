@@ -3,7 +3,7 @@
 (function (MM) {
   'use strict';
   const { h } = MM.dom;
-  const AVATARES = ['🦊', '🐯', '🦁', '🐼', '🐸', '🦉', '🐬', '🦄'];
+  const AVATARES = ['🦖', '🦕', '🐊', '🦎', '🐢', '🐉', '🥚', '🦴'];
 
   MM.pantallas = MM.pantallas || {};
   MM.pantallas.bienvenida = {
@@ -34,8 +34,9 @@
         MM.router.ir('#/');
       };
       raiz.append(h('section', { class: 'columna bienvenida' },
-        h('h1', { class: 'centro' }, '¡Hola! Soy el búho 🦉'),
-        h('p', null, 'Vamos a aprender matemáticas paso a paso, como en el cuaderno.'),
+        h('h1', { class: 'centro' }, '¡Hola! Soy Rex 🦖'),
+        h('p', null, 'Soy tu dino guía. Vamos a viajar por el Triásico, el Jurásico y el Cretácico aprendiendo matemáticas paso a paso, como en el cuaderno.'),
+        h('p', null, 'Con cada nivel ganas láminas para tu dinoálbum. ¿Llenarás las 40?'),
         h('div', { class: 'tarjeta columna' },
           h('label', { for: 'nombre' }, '¿Cómo te llamas?'),
           campo,

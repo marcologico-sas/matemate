@@ -37,7 +37,7 @@
       h('div', { class: 'rep-cabecera' }, btnSalir, titulo, h('div', { class: 'rep-progreso', style: 'flex:1;max-width:140px' }, barra)),
       contador,
       trabajo,
-      h('div', { class: 'rep-asistente' }, h('div', { class: 'fila', style: 'gap:8px' }, h('span', { 'aria-hidden': 'true' }, '🦉')), burbuja, zonaMini, zonaOpciones, zonaInfo, zonaPista),
+      h('div', { class: 'rep-asistente' }, h('div', { class: 'fila', style: 'gap:8px' }, h('span', { 'aria-hidden': 'true', class: 'guia-rex' }, '🦖')), burbuja, zonaMini, zonaOpciones, zonaInfo, zonaPista),
       h('div', { class: 'rep-controles' }, teclado.elemento, h('div', { class: 'rep-botones' }, btnPista, o.permitirCambioModo && !eraReto ? btnModo : null)));
     raiz.append(elemento);
 

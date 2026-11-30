@@ -108,6 +108,7 @@
           laminasNuevas.length ? h('p', null, '¡Nueva lámina!') : null,
           h('div', { class: 'fila', style: 'justify-content:center' }, laminasNuevas.map(MM.recompensas.lamina)),
           unidadCompletada ? h('p', { class: 'etiqueta' }, `¡Unidad completada! ${unidad.icono}`) : null,
+          MM.recompensas.datoDino(),
           h('a', { class: 'boton primario grande', href: siguienteNivel(unidad, nivel) }, '▶ Siguiente'),
           h('div', { class: 'fila cuadricula-botones' },
             h('button', { class: 'boton secundario', type: 'button', onclick: () => MM.router.ir(`#/nivel/${nivel.id}`) }, '↻ Repetir'),

@@ -1,5 +1,6 @@
 /* MateMate · contenido/problemas.js
-   Banco de problemas de la vida cotidiana para el módulo Entrenar.
+   Banco de problemas de la vida cotidiana para el módulo Entrenar. Tienda, plata, fútbol y
+   Mundial son reales; el álbum y la fiesta van con dinosaurios (más temas en problemas-dino.js).
    Cada plantilla: { id, tema, desde (unidad que lo habilita), crear() → instancia }
    Instancia:
      texto        enunciado (cantidades de plata con U.pesos; fracciones como [n/d])
@@ -35,8 +36,8 @@
   MM.TEMAS = [
     { id: 'tienda', titulo: 'Mandados a la tienda', icono: '🛒' },
     { id: 'plata', titulo: 'Pagar y dar vueltas', icono: '💵' },
-    { id: 'album', titulo: 'El álbum de láminas', icono: '📒' },
-    { id: 'compartir', titulo: 'Compartir y repartir', icono: '🧸' },
+    { id: 'album', titulo: 'El dinoálbum', icono: '🦕' },
+    { id: 'compartir', titulo: 'Fiesta de dinosaurios', icono: '🦖' },
     { id: 'futbol', titulo: 'Fútbol', icono: '⚽' },
     { id: 'mundial', titulo: 'Copas del Mundo', icono: '🏆' }
   ];
@@ -177,11 +178,11 @@
       };
     }),
 
-    // ---------------- El álbum de láminas ----------------
+    // ---------------- El dinoálbum (álbum de láminas de dinosaurios) ----------------
     P('album-faltan', 'album', 'u05', () => {
       const total = U.elegir([300, 400, 500, 640, 670, 980]), pegadas = U.azar(Math.floor(total / 3), total - 15);
       return {
-        texto: `El álbum tiene ${total} láminas y ya pegaste ${pegadas}. ¿Cuántas te faltan para llenarlo?`,
+        texto: `Tu álbum de dinosaurios tiene ${total} láminas y ya pegaste ${pegadas}. ¿Cuántas te faltan para llenarlo?`,
         visual: [{ tipo: 'album', total, pegadas }],
         operaciones: [op('resta', [total, pegadas], POR_QUE.falta)],
         respuesta: r => `Te faltan ${r} láminas.`
@@ -190,7 +191,7 @@
     P('album-sobres', 'album', 'u07', () => {
       const n = U.azar(3, 25);
       return {
-        texto: `Cada sobre trae 5 láminas. Compraste ${n} sobres. ¿Cuántas láminas te salieron?`,
+        texto: `Cada sobre del dinoálbum trae 5 láminas. Compraste ${n} sobres. ¿Cuántas láminas de dinosaurios te salieron?`,
         visual: [{ tipo: 'grupos', emoji: '🃏', grupos: n, porGrupo: 5 }],
         operaciones: [op('multiplicacion', [n, 5], POR_QUE.repetir)],
         respuesta: r => `Te salieron ${r} láminas.`
@@ -199,7 +200,7 @@
     P('album-sobres-plata', 'album', 'u12', () => {
       const n = U.azar(4, 30);
       return {
-        texto: `Cada sobre de láminas cuesta ${$(D.SOBRE_LAMINAS.precio)}. ¿Cuánto cuestan ${n} sobres?`,
+        texto: `Cada sobre de láminas de dinosaurios cuesta ${$(D.SOBRE_LAMINAS.precio)}. ¿Cuánto cuestan ${n} sobres?`,
         visual: [{ tipo: 'producto', emoji: '🃏', nombre: 'un sobre de láminas', precio: D.SOBRE_LAMINAS.precio }, { tipo: 'objetos', emoji: '🃏', cantidad: n }],
         operaciones: [op('multiplicacion', [D.SOBRE_LAMINAS.precio, n], POR_QUE.repetir)],
         respuesta: r => `${n} sobres cuestan ${$(r)}.`
@@ -208,7 +209,7 @@
     P('album-repetidas', 'album', 'u08', () => {
       const k = U.azar(2, 5), n = U.azar(k * 3, 60);
       return {
-        texto: `Tienes ${n} láminas repetidas y las vas a repartir por partes iguales entre ${k} amigos. ¿Cuántas le tocan a cada uno?`,
+        texto: `Tienes ${n} láminas de dinosaurios repetidas y las vas a repartir por partes iguales entre ${k} amigos. ¿Cuántas le tocan a cada uno?`,
         visual: [{ tipo: 'reparto', total: n, entre: k, emoji: '🃏' }],
         operaciones: [op('division', [n, k], POR_QUE.repartir)],
         respuesta: (r, x) => `A cada uno le tocan ${r} láminas` + (x && x.residuo ? ` y te sobran ${x.residuo}.` : '.')
@@ -217,7 +218,7 @@
     P('album-paginas', 'album', 'u08', () => {
       const k = U.elegir([6, 8, 9, 12]), q = U.azar(3, 15);
       return {
-        texto: `Cada página del álbum tiene espacio para ${k} láminas. Tienes ${k * q} láminas. ¿Cuántas páginas puedes llenar?`,
+        texto: `Cada página del dinoálbum tiene espacio para ${k} láminas, una por cada dinosaurio de una era. Tienes ${k * q} láminas. ¿Cuántas páginas puedes llenar?`,
         visual: [{ tipo: 'grupos', emoji: '🃏', grupos: q, porGrupo: k, ocultarGrupos: true }],
         operaciones: [op('division', [k * q, k], POR_QUE.agrupar)],
         respuesta: r => `Puedes llenar ${r} páginas.`
@@ -227,7 +228,7 @@
       const d = U.elegir([2, 3, 4, 5, 10]), n = U.azar(1, d - 1), total = d * U.azar(30, 90);
       if (U.mcd(n, d) !== 1) return null;
       return {
-        texto: `El álbum tiene ${total} láminas y ya llenaste [${n}/${d}] del álbum. ¿Cuántas láminas tienes pegadas?`,
+        texto: `El dinoálbum tiene ${total} láminas y ya llenaste [${n}/${d}] del álbum. ¿Cuántas láminas tienes pegadas?`,
         visual: [{ tipo: 'album', total, pegadas: total * n / d }, { tipo: 'fraccion', n, d, forma: 'barra' }],
         operaciones: [op('cadena:fraccionDeCantidad', [n, d, total, '🃏'], `[${n}/${d}] de ${total}: se divide entre ${d} y se toman ${n} partes.`)],
         respuesta: r => `Tienes ${r} láminas pegadas.`
@@ -236,7 +237,7 @@
     P('album-cambios', 'album', 'u05', () => {
       const x = U.azar(40, 300), y = U.azar(10, 60), z = U.azar(10, x);
       return {
-        texto: `Tenías ${x} láminas. En el recreo ganaste ${y} jugando y después le regalaste ${z} a tu primo. ¿Cuántas tienes ahora?`,
+        texto: `Tenías ${x} láminas de dinosaurios. En el recreo ganaste ${y} jugando y después le regalaste ${z} a tu primo. ¿Cuántas tienes ahora?`,
         visual: [{ tipo: 'objetos', emoji: '🃏', cantidad: x, etiqueta: 'tenías' }, { tipo: 'objetos', emoji: '🃏', cantidad: y, etiqueta: 'ganaste' }],
         operaciones: [
           op('suma', [x, y], POR_QUE.juntar, { pregunta: 'Primero: ¿cuántas tenías después de ganar?' }),
@@ -246,29 +247,29 @@
       };
     }),
 
-    // ---------------- Compartir y repartir ----------------
+    // ---------------- Fiesta de dinosaurios (compartir y repartir) ----------------
     P('compartir-colores', 'compartir', 'u08', () => {
       const k = U.azar(2, 6), q = U.azar(2, 8);
       return {
-        texto: `Tienes ${k * q} colores y los vas a compartir por partes iguales con ${k} compañeros. ¿Cuántos le tocan a cada uno?`,
-        visual: [{ tipo: 'reparto', total: k * q, entre: k, emoji: '🖍️' }],
-        operaciones: [op('division', [k * q, k], POR_QUE.repartir, { emoji: '🖍️' })],
-        respuesta: r => `A cada uno le tocan ${r} colores.`
+        texto: `En tu fiesta de dinosaurios hay ${k * q} dinosaurios de juguete para regalar por partes iguales a ${k} invitados. ¿Cuántos le tocan a cada invitado?`,
+        visual: [{ tipo: 'reparto', total: k * q, entre: k, emoji: '🦖' }],
+        operaciones: [op('division', [k * q, k], POR_QUE.repartir, { emoji: '🦖' })],
+        respuesta: r => `A cada invitado le tocan ${r} dinosaurios.`
       };
     }),
     P('compartir-pizza', 'compartir', 'u09', () => {
       const d = U.elegir([4, 6, 8]), n = U.azar(1, d - 1);
       return {
-        texto: `Partieron una pizza en ${d} pedazos iguales y tú te comiste ${n}. ¿Qué fracción de la pizza te comiste?`,
-        visual: [{ tipo: 'fraccion', n, d, forma: 'circulo', emoji: '🍕' }],
+        texto: `Partieron la torta de cumpleaños con forma de huevo de dinosaurio en ${d} pedazos iguales y tú te comiste ${n}. ¿Qué fracción de la torta te comiste?`,
+        visual: [{ tipo: 'fraccion', n, d, forma: 'circulo', emoji: '🥚' }],
         operaciones: [op('cadena:fraccionDeFigura', [n, d, 'circulo'], 'Abajo va en cuántos pedazos se partió; arriba, cuántos te comiste.')],
-        respuesta: r => `Te comiste ${r} de la pizza.`
+        respuesta: r => `Te comiste ${r} de la torta.`
       };
     }),
     P('compartir-equipos', 'compartir', 'u08', () => {
       const k = U.elegir([4, 5, 6]), n = U.azar(k * 3, 38);
       return {
-        texto: `En el recreo hay ${n} estudiantes y quieren armar equipos de ${k} para jugar. ¿Cuántos equipos completos se forman?`,
+        texto: `En el recreo hay ${n} estudiantes y quieren jugar a la expedición de dinosaurios en equipos de ${k}. ¿Cuántos equipos completos se forman?`,
         visual: [{ tipo: 'personas', cantidad: n }],
         operaciones: [op('division', [n, k], POR_QUE.agrupar)],
         respuesta: (r, x) => `Se forman ${r} equipos` + (x && x.residuo ? ` y quedan ${x.residuo} estudiantes esperando turno.` : '.')
@@ -277,17 +278,17 @@
     P('compartir-mitad', 'compartir', 'u09', () => {
       const n = 2 * U.azar(4, 20), quien = U.elegir(['tu hermano', 'tu hermana', 'tu primo', 'tu prima']);
       return {
-        texto: `Tienes ${n} canicas y le regalas la mitad ([1/2]) a ${quien}. ¿Cuántas le das?`,
-        visual: [{ tipo: 'objetos', emoji: '🔵', cantidad: n }],
-        operaciones: [op('cadena:fraccionDeCantidad', [1, 2, n, '🔵'], 'La mitad es repartir en 2 grupos iguales y tomar uno.')],
-        respuesta: r => `Le das ${r} canicas.`
+        texto: `Tienes ${n} fósiles en tu colección y le regalas la mitad ([1/2]) a ${quien}. ¿Cuántos le das?`,
+        visual: [{ tipo: 'objetos', emoji: '🦴', cantidad: n }],
+        operaciones: [op('cadena:fraccionDeCantidad', [1, 2, n, '🦴'], 'La mitad es repartir en 2 grupos iguales y tomar uno.')],
+        respuesta: r => `Le das ${r} fósiles.`
       };
     }),
     P('compartir-tortas', 'compartir', 'u15', () => {
       const b = U.azar(3, 8), a = U.azar(1, b - 1), cosa = U.elegir(['🎂', '🍕']);
       if (U.mcd(a, b) !== 1) return null;
       return {
-        texto: `Van a repartir ${a} ${cosa === '🍕' ? (a === 1 ? 'pizza' : 'pizzas') : (a === 1 ? 'torta' : 'tortas')} entre ${b} personas, por partes iguales. ¿Qué fracción le toca a cada persona?`,
+        texto: `En la fiesta de dinosaurios van a repartir ${a} ${cosa === '🍕' ? (a === 1 ? 'pizza' : 'pizzas') : (a === 1 ? 'torta' : 'tortas')} entre ${b} personas, por partes iguales. ¿Qué fracción le toca a cada persona?`,
         visual: [{ tipo: 'objetos', emoji: cosa, cantidad: a }, { tipo: 'personas', cantidad: b }],
         operaciones: [op('cadena:fraccionComoReparto', [a, b, cosa], 'Repartir en partes iguales es dividir, y una división se puede escribir como fracción.')],
         respuesta: r => `A cada persona le toca ${r}.`

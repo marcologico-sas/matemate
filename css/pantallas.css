@@ -191,3 +191,30 @@
 .ajuste-fila > span { flex: 1; min-width: 180px; }
 .avatar { min-width: 56px; font-size: 1.6em; padding: 0; }
 .progreso h2, .tarjeta h2 { font-size: 1.1em; margin-bottom: .25em; }
+
+/* Mundo dinosaurio: eras, rango, dato curioso y fichas del dinoálbum */
+.era-triasico { --era: var(--era-triasico); --era-claro: var(--era-triasico-claro); }
+.era-jurasico { --era: var(--era-jurasico); --era-claro: var(--era-jurasico-claro); }
+.era-cretacico { --era: var(--era-cretacico); --era-claro: var(--era-cretacico-claro); }
+.era-despues { --era: var(--era-despues); --era-claro: var(--era-despues-claro); }
+.era-calentamiento { --era: var(--era-nido); --era-claro: var(--era-nido-claro); }
+.era-tercero { --era: var(--era-triasico); --era-claro: var(--era-triasico-claro); }
+.era-cuarto { --era: var(--era-jurasico); --era-claro: var(--era-jurasico-claro); }
+.era-quinto { --era: var(--era-cretacico); --era-claro: var(--era-cretacico-claro); }
+.lamina[class*="era-"], .lamina-album[class*="era-"] { border-color: var(--era); border-top-width: 8px; }
+.lamina.dorada[class*="era-"] { border-color: var(--estrella); }
+button.lamina-album { font: inherit; color: var(--tinta); cursor: pointer; }
+button.lamina-album:focus-visible { outline: 3px solid var(--era); outline-offset: 2px; }
+.era-titulo { margin: .6em 0 .2em; padding: 6px 12px; border-radius: var(--radio-chico); background: var(--era-claro); border-left: 6px solid var(--era); font-size: 1.05em; }
+.era-bloque { margin: .8em 0 0; display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--era-claro); color: var(--era); font-weight: 800; font-size: .85em; }
+.ficha-dino { border-top: 8px solid var(--era); background: var(--papel); }
+.ficha-dino .fila { flex-wrap: nowrap; align-items: center; }
+.ficha-emoji { font-size: 3em; line-height: 1; }
+.ficha-nombre { font-size: 1.15em; }
+.ficha-dino p { margin: .2em 0; }
+.rango { flex-wrap: nowrap; align-items: center; gap: 12px; background: var(--hueso); border: 2px solid var(--hueso-borde); box-shadow: none; }
+.rango-icono { font-size: 2.2em; line-height: 1; }
+.dato-dino { margin: .4em 0; padding: 10px 14px; border-radius: var(--radio); background: var(--hueso); border: 2px dashed var(--hueso-borde); font-size: .9em; }
+.guia-rex { font-size: 1.6em; line-height: 1; display: inline-block; transform-origin: bottom center; animation: respirar 3s ease-in-out infinite; }
+@keyframes respirar { 50% { transform: scale(1.08) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .guia-rex { animation: none; } }
