@@ -18,7 +18,7 @@
 - [x] F6 · 2026-11-04 · Mi cuaderno (validaciones amables y motor en try/catch), álbum de 40 casillas, progreso del tutor, ajustes completos (exportar, importar, borrar con dos confirmaciones, modo tutor con confirmación, perfil). Verificado: 5 rechazos y operaciones de cuaderno, álbum a 375 px sin desbordes.
 - [x] F7 · 2026-11-04 · Revisión y README listos; publicación PENDIENTE (requiere autorización: crear repo, push y Pages). Sin desbordes horizontales a 375 px en las 12 rutas; colores auxiliares movidos a base.css; sin console.log, alert/confirm ni innerHTML fuera de textoRico.
 
-- [x] D1 · 2026-11-30 · Mundo dinosaurio: guía Rex 🦖, avatares, dinoálbum de 40 láminas por era con fichas y tamaño comparado (`contenido/dinos.js`, visual `tamanos`), rango por estrellas, dato curioso diario, ruta por eras, lecciones con ejemplos dino. Problemas: tienda, plata, fútbol y Mundial intactos; álbum y compartir pasan a dinosaurios; 27 plantillas nuevas en 5 temas (`contenido/problemas-dino.js`). Pruebas en verde (66 plantillas, 11 temas) y verificado a 375 y 1280 px sin errores de consola. Caché ?v=2.
+- [x] D1 · 2026-11-30 · Mundo dinosaurio: guía Rex 🦖, avatares, dinoálbum de 40 láminas por era con fichas y tamaño comparado (`contenido/dinos.js`, visual `tamanos`), rango por estrellas, dato curioso diario, ruta por eras, lecciones con ejemplos dino. Problemas: tienda, plata, fútbol y Mundial intactos; álbum y compartir pasan a dinosaurios; 27 plantillas nuevas en 5 temas (`contenido/problemas-dino.js`). Pruebas en verde (66 plantillas, 11 temas) y verificado a 375 y 1280 px sin errores de consola. Caché ?v=3 (corrige la ficha del álbum en pantalla ancha).
 
 ## Notas para la siguiente sesión
 

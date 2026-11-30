@@ -210,6 +210,7 @@ button.lamina-album:focus-visible { outline: 3px solid var(--era); outline-offse
 .ficha-dino { border-top: 8px solid var(--era); background: var(--papel); }
 .ficha-dino .fila { flex-wrap: nowrap; align-items: center; }
 .ficha-emoji { font-size: 3em; line-height: 1; }
+.tarjeta .fila > span.ficha-emoji:first-child { flex: 0 0 auto; min-width: 0; }
 .ficha-nombre { font-size: 1.15em; }
 .ficha-dino p { margin: .2em 0; }
 .rango { flex-wrap: nowrap; align-items: center; gap: 12px; background: var(--hueso); border: 2px solid var(--hueso-borde); box-shadow: none; }
