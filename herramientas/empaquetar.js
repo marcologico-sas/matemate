@@ -17,6 +17,10 @@ let html = leer('index.html');
 html = html.replace(/\s*<link rel="preconnect"[^>]*>/g, '')
   .replace(/\s*<link rel="stylesheet" href="https:\/\/fonts[^>]*>/g, '');
 
+// App instalable: manifiesto e ícono de iPhone no aplican a un archivo suelto
+html = html.replace(/\s*<link rel="(manifest|apple-touch-icon)"[^>]*>/g, '')
+  .replace(/\s*<meta name="apple-mobile-web-app-[^>]*>/g, '');
+
 // Hojas de estilo locales → <style>
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, ruta) =>
   `<style>/* ${ruta.split('?')[0]} */\n${leer(ruta)}</style>`);

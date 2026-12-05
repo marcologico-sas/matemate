@@ -20,6 +20,7 @@
 
 - [x] D1 · 2026-11-30 · Mundo dinosaurio: guía Rex 🦖, avatares, dinoálbum de 40 láminas por era con fichas y tamaño comparado (`contenido/dinos.js`, visual `tamanos`), rango por estrellas, dato curioso diario, ruta por eras, lecciones con ejemplos dino. Problemas: tienda, plata, fútbol y Mundial intactos; álbum y compartir pasan a dinosaurios; 27 plantillas nuevas en 5 temas (`contenido/problemas-dino.js`). Pruebas en verde (66 plantillas, 11 temas) y verificado a 375 y 1280 px sin errores de consola. Caché ?v=3 (corrige la ficha del álbum en pantalla ancha).
 - [x] D2 · 2026-12-05 · Versión sin conexión en un solo archivo (`matemate-offline.html`, generada con `node herramientas/empaquetar.js`). El router usa una ruta en memoria cuando la página se abre como `data:` (el navegador no deja cambiar el hash). Arreglado el aviso de «no se guarda», que ocupaba toda la pantalla. Caché ?v=4. Probado como `data:` a 375 px con clics reales; la original sigue con rutas por hash.
+- [x] D3 · 2026-12-05 · App instalable: `manifest.webmanifest`, íconos en `iconos/`, `sw.js` (guarda lo que carga index.html; .html primero la red, lo demás primero lo guardado) y `js/nucleo/instalar.js`. Ajustes tiene «📲 Usar sin internet» con botón de instalar y descarga del archivo único. Probado: con el servidor apagado la app recarga y funciona. Caché ?v=5.
 
 ## Notas para la siguiente sesión
 

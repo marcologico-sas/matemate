@@ -90,12 +90,30 @@
               MM.estado.cambiarPerfil({ nombre: limpio, avatar });
               MM.router.ir('#/');
             } }, 'Guardar')]),
+          seccion('📲 Usar sin internet', sinInternet()),
           seccion('💾 Tus datos', [
             h('button', { class: 'boton secundario', type: 'button', onclick: exportar }, '⬇️ Exportar progreso'),
             h('label', { class: 'boton secundario', style: 'cursor:pointer' }, '⬆️ Importar progreso',
               h('input', { type: 'file', accept: '.json,application/json', class: 'oculto', onchange: importar })),
             h('button', { class: 'boton secundario', type: 'button', onclick: borrar, style: 'color:var(--error)' }, '🗑️ Borrar todo'),
             MM.estado.sinGuardar ? h('p', { class: 'aviso' }, 'Este navegador no está guardando el progreso.') : null])));
+      }
+
+      // Instalar como app (sin internet después de abrirla una vez) o descargar el archivo único
+      function sinInternet() {
+        const I = MM.instalar;
+        if (!I || !I.enLinea) return [h('p', null, '✅ Esta es la versión sin conexión: funciona sin internet.')];
+        const partes = [];
+        if (I.instalada()) {
+          partes.push(h('p', null, '✅ Ya estás usando MateMate instalada. Funciona sin internet.'));
+        } else if (I.puedePedir()) {
+          partes.push(h('button', { class: 'boton primario', type: 'button', onclick: () => I.pedir().then(pintar) }, '📲 Instalar MateMate en este equipo'));
+        } else {
+          partes.push(h('p', { class: 'etiqueta' }, 'Para instalarla: en Android, menú ⋮ de Chrome → «Instalar aplicación» o «Agregar a la pantalla principal». En iPhone, Safari → Compartir → «Agregar a inicio». Después abre sin internet.'));
+        }
+        partes.push(h('a', { class: 'boton secundario', href: 'matemate-offline.html', download: 'matemate-offline.html' }, '📥 Descargar archivo sin conexión'),
+          h('p', { class: 'etiqueta' }, 'Es un solo archivo. Ábrelo con el navegador del celular desde la carpeta Descargas.'));
+        return partes;
       }
 
       function importar(ev) {
@@ -131,8 +149,9 @@
         });
       }
 
+      if (MM.instalar) MM.instalar.alCambiar(pintar);   // aparece el botón cuando Chrome lo permite
       pintar();
     },
-    salir() { MM.voz.callar(); }
+    salir() { MM.voz.callar(); if (MM.instalar) MM.instalar.alCambiar(null); }
   };
 })(globalThis.MM = globalThis.MM || {});

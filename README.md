@@ -68,6 +68,13 @@ plan/               plan de desarrollo, guion por fases y el kit de referencia
 - Probar con el niño y anotar dónde se traba.
 - Elegir la licencia del proyecto (por ahora, ninguna).
 
+## Usar sin internet
+
+Hay dos formas, y las dos piden internet **una sola vez**:
+
+1. **App instalable (recomendada).** Abrir https://marcologico-sas.github.io/matemate/ en el celular. En Android, menú ⋮ de Chrome → «Instalar aplicación» (o el botón «📲 Instalar» de ⚙️ Ajustes cuando Chrome lo ofrece). En iPhone, Safari → Compartir → «Agregar a inicio». Queda un ícono 🦖 que abre sin internet y guarda el progreso. La guarda `sw.js` al abrir la página; cuando hay internet trae las novedades sola.
+2. **Archivo único.** ⚙️ Ajustes → «📥 Descargar archivo sin conexión» baja `matemate-offline.html` (ver abajo).
+
 ## Versión sin conexión (un solo archivo)
 
 `matemate-offline.html` es la misma app en un solo archivo, sin internet: todo el CSS y el JS van adentro (solo cambia la fuente, que usa la del sistema). La versión original (`index.html` y sus carpetas) no cambia.
