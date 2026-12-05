@@ -81,7 +81,7 @@
         MM.pantallas.demo.actual = MM.reproductor.crear(cuerpo, r.ejercicio, {
           modo, titulo: r.titulo, lugares: true, permitirCambioModo: true, registrar: false,
           alTerminar: res => cuerpo.append(h('div', { class: 'fila' },
-            h('button', { class: 'boton secundario', type: 'button', onclick: () => MM.router.ir(location.hash) }, '↻ Otra vez'),
+            h('button', { class: 'boton secundario', type: 'button', onclick: () => MM.router.ir(MM.router.actual()) }, '↻ Otra vez'),
             h('span', null, `Estrellas: ${res.estrellas} · errores: ${res.errores} · pasos: ${res.pasos}`)))
         });
       };

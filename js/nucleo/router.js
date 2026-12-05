@@ -1,11 +1,17 @@
 /* MateMate · nucleo/router.js
    Rutas con hash (#/unidad/u04). Al cambiar de ruta: sale de la pantalla anterior, calla la
    voz, vacía #app, sube el scroll y muestra la nueva. Sin perfil → #/bienvenida.
-   Un patrón puede terminar en ':resto*' para capturar varios segmentos (la demo). */
+   Un patrón puede terminar en ':resto*' para capturar varios segmentos (la demo).
+   Modo memoria: si la página se abrió pegada como data: (versión sin conexión), el navegador
+   no deja cambiar el hash; entonces la ruta se guarda en una variable y los enlaces "#/…"
+   se atrapan al hacer clic. */
 (function (MM) {
   'use strict';
   const rutas = [];
   let actual = null;
+  const enMemoria = /^(data|blob|about):$/.test(location.protocol);
+  let rutaMemoria = '#/';
+  const hashActual = () => (enMemoria ? rutaMemoria : location.hash) || '#/';
 
   function registrar(patron, pantalla) {
     const partes = patron.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -38,14 +44,16 @@
   }
 
   function ir(ruta) {
+    if (enMemoria) { rutaMemoria = ruta || '#/'; mostrar(); return; }
     if (location.hash === ruta) { mostrar(); return; }
     location.hash = ruta;
   }
 
   function mostrar() {
     const app = document.getElementById('app');
-    let hash = location.hash || '#/';
+    const hash = hashActual();
     if (!MM.estado.get().perfil && hash !== '#/bienvenida') {
+      if (enMemoria) { ir('#/bienvenida'); return; }
       location.replace('#/bienvenida');
       return;
     }
@@ -71,9 +79,19 @@
   }
 
   function iniciar() {
-    window.addEventListener('hashchange', mostrar);
+    if (enMemoria) {
+      // Los enlaces "#/…" no navegan: se atrapan y se muestran con la ruta en memoria
+      document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        e.preventDefault();
+        ir(a.getAttribute('href'));
+      });
+    } else {
+      window.addEventListener('hashchange', mostrar);
+    }
     mostrar();
   }
 
-  MM.router = { registrar, ir, iniciar, casar };
+  MM.router = { registrar, ir, iniciar, casar, actual: hashActual };
 })(globalThis.MM = globalThis.MM || {});

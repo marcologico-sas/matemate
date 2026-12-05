@@ -146,6 +146,8 @@ p { margin: 0 0 .75em; }
 .cuadricula-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 /* Franja de aviso (guardado en memoria) */
+/* el aviso de "no se guarda" usa .app para el ancho, pero no debe ocupar toda la pantalla */
+.aviso.app { min-height: 0; padding: 12px 16px; margin-top: 8px; }
 .aviso {
   background: var(--ayuda-claro);
   color: var(--tinta);

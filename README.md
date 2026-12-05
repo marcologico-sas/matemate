@@ -67,3 +67,13 @@ plan/               plan de desarrollo, guion por fases y el kit de referencia
 - Confirmar contra el PDF oficial del MEN la redacción de los DBA de 3.° 1-3, 4.° 8 y 5.° 11 (ver `plan/01`).
 - Probar con el niño y anotar dónde se traba.
 - Elegir la licencia del proyecto (por ahora, ninguna).
+
+## Versión sin conexión (un solo archivo)
+
+`matemate-offline.html` es la misma app en un solo archivo, sin internet: todo el CSS y el JS van adentro (solo cambia la fuente, que usa la del sistema). La versión original (`index.html` y sus carpetas) no cambia.
+
+- **Generarla de nuevo** después de cada cambio: `node herramientas/empaquetar.js`.
+- **Usarla en un celular (recomendado):** pasar el archivo al teléfono (cable, correo, Drive o WhatsApp como documento) y abrirlo con el navegador. En Android, desde la app Archivos → abrir con Chrome. Así guarda el progreso.
+- **Pegarla como texto:** también funciona si se abre como `data:` (por ejemplo, pegando el contenido en una herramienta que lo convierta). Pero en ese caso el navegador no deja guardar: la app lo avisa y el progreso se pierde al cerrar.
+- En iPhone, Archivos solo muestra una vista previa sin JavaScript; hay que abrirla desde una app que ejecute HTML, o usar la página de GitHub Pages.
+
